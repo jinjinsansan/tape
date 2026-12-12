@@ -19,6 +19,8 @@ export type Lesson = {
   title: string;
   lead: string;
   minutes: number;
+  /** 講座動画（YouTube 限定公開）の動画ID。入れると講座ページの上に動画が出る。 */
+  youtubeId?: string;
   sections: Section[];
   work?: { title: string; steps: string[]; note?: string };
   points: string[];

@@ -49,6 +49,20 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
           </p>
           <h1 className="mt-1 font-serif text-[1.7rem] font-bold leading-snug text-[#51433c]">{lesson.title}</h1>
           <p className="mt-3 text-sm leading-relaxed text-[#8b7a71]">{lesson.lead}</p>
+          {lesson.youtubeId && (
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[#f0e4d8] bg-black shadow-sm">
+              <div className="relative aspect-video w-full">
+                <iframe
+                  className="absolute inset-0 h-full w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${lesson.youtubeId}?rel=0`}
+                  title={`${lesson.title}（動画）`}
+                  loading="lazy"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          )}
         </header>
 
         <article className="mt-8 space-y-9">

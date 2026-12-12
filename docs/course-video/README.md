@@ -42,3 +42,8 @@ python3 tools/explainer_pipeline.py explainers/kzNN --from beats       # beats�
 - style.txt の見本の絵に男女2人が写っているため、「人のいない部屋」の絵（no-ref）には
   その2人が出てしまう。人のいない場面は、手元・物のアップにするか、図解にする。
 - 主人公が別人に描かれたら、shots.txt の文に見た目（brown bob with bangs, beige cardigan, blue lanyard）を足して描き直す。
+
+## サイトへの載せ方（仁さん決定 12/12）
+YouTube に「限定公開」で上げ、講座ページに埋め込む。**アップは仁さんが言うまでしない。**
+上げたら `apps/web/src/content/tape-basics.ts` の該当回に `youtubeId: "動画ID"` を1行足すだけで、
+`/learn/<slug>` の題の下に動画が出る（入れていない回は文章だけ）。
