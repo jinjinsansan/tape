@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils";
 
 const footerLinks = [
   { label: "利用規約", href: "/terms" },
-  { label: "プライバシーポリシー", href: "/privacy" }
+  { label: "プライバシーポリシー", href: "/privacy" },
+  { label: "特定商取引法に基づく表示", href: "/legal/tokushoho" }
 ];
 
 const socialLinks = [
-  { label: "一般社団法人NAMIDAサポート協会", href: "https://web.namisapo.com/", icon: ExternalLink },
   { label: "メンタルAIチーム", href: "https://www.mentalai.team/", icon: ExternalLink },
   { label: "YouTube", href: "https://www.youtube.com/channel/UCHWAYMRP3Ia7CgH6sg1USGg", icon: Youtube },
   { label: "X (Twitter)", href: "https://x.com/iamiamthatthat", icon: Twitter }
@@ -28,7 +28,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-1 flex-col gap-6 text-sm md:flex-row md:items-center md:justify-end">
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             {footerLinks.map((item) => (
               <Link key={item.href} href={item.href} className="text-[#5a4a42] hover:text-[#d59da9]">
                 {item.label}
@@ -52,6 +52,9 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+      <p className="pb-6 text-center text-[11px] text-[#a4938a]">
+        運営：一般社団法人NAMIDAサポート協会　© {new Date().getFullYear()}
+      </p>
     </footer>
   );
 }

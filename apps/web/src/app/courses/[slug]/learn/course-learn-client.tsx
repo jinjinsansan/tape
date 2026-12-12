@@ -1,5 +1,7 @@
 "use client";
 
+import { MedicalNote } from "@/components/medical-note";
+import { MEDICAL_NOTE_COURSE_SLUGS } from "@/lib/site-config";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -467,6 +469,10 @@ export function CourseLearnClient({ slug }: { slug: string }) {
                   <p className="text-xs font-semibold text-tape-orange">LESSON</p>
                   <h2 className="text-2xl font-bold text-tape-brown">{activeLesson.title}</h2>
                 </div>
+
+                {MEDICAL_NOTE_COURSE_SLUGS.includes(slug) && (
+                  <MedicalNote variant="course" className="mb-6" />
+                )}
 
                 {activeLessonVideo.type !== "none" ? (
                   <div className="aspect-video w-full overflow-hidden rounded-2xl border border-tape-beige shadow-inner bg-black/5">

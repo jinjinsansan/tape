@@ -771,6 +771,9 @@ export function CounselorPage({ slug }: { slug: string }) {
         <p>※ TapeチャットやSNSで日程を調整した後、ウォレット決済で確定となります。</p>
         <p className="mt-1">※ 確定後24時間以内のキャンセルは50%のキャンセル料が発生します。</p>
         <p className="mt-1">※ カウンセラー都合でキャンセルになった場合は自動的に全額返金されます。</p>
+        <p className="mt-2">
+          <a href="/legal/tokushoho" className="underline">特定商取引法に基づく表示</a>
+        </p>
       </div>
     </main>
   );

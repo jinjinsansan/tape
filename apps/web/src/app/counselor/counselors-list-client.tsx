@@ -57,12 +57,19 @@ export function CounselorsListClient() {
     );
   }
 
+  // 受付中のカウンセラーを上に、受付停止中・準備中は下に並べる
+  const sorted = counselors
+    .map((counselor) => {
+      const selection = normalizePlanSelection(counselor.profile_metadata);
+      const enabledPlans = Object.values(COUNSELOR_PLAN_CONFIGS).filter((plan) => selection[plan.id]);
+      const isAccepting = counselor.accepting_bookings && enabledPlans.length > 0;
+      return { counselor, enabledPlans, isAccepting };
+    })
+    .sort((a, b) => Number(b.isAccepting) - Number(a.isAccepting));
+
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      {counselors.map((counselor) => {
-        const selection = normalizePlanSelection(counselor.profile_metadata);
-        const enabledPlans = Object.values(COUNSELOR_PLAN_CONFIGS).filter((plan) => selection[plan.id]);
-        const isAccepting = counselor.accepting_bookings && enabledPlans.length > 0;
+      {sorted.map(({ counselor, enabledPlans, isAccepting }) => {
 
         return (
           <Card

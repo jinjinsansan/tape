@@ -17,18 +17,17 @@ import {
   Home,
   UserCircle,
   MessageCircle,
-  Radio,
   Globe
 } from "lucide-react";
 import { SITE_NAME_JP, SITE_TITLE_FONT_CLASS } from "@/lib/branding";
+import { LINE_URL } from "@/lib/site-config";
 
 const navItems = [
   { href: "/", label: "ホーム", icon: Home },
   { href: "/diary", label: "感情日記", icon: BookHeart },
-  { href: "/michelle", label: "Michelle AI", icon: Bot },
+  { href: "/michelle-lp", label: "ミシェル（LINE無料相談）", icon: Bot },
   { href: "/courses", label: "動画コース", icon: PlayCircle },
   { href: "/counselor", label: "カウンセリング", icon: CalendarHeart },
-  { href: "/live", label: "ライブ勉強会", icon: Radio },
   { href: "/feed", label: "みんなの日記", icon: Users },
   { href: "/mypage", label: "マイページ", icon: UserCircle }
 ];
@@ -99,7 +98,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <a
-              href="https://lin.ee/hwaj6UP"
+              href={LINE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-[#f0e4d8] px-4 py-1 text-sm font-semibold text-[#06C755] hover:bg-[#06C755]/10"
@@ -183,13 +182,13 @@ export function SiteHeader() {
             </a>
             <hr className="my-2 border-[#f0e4d8]" />
             <a
-              href="https://lin.ee/hwaj6UP"
+              href={LINE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#06C755] hover:bg-[#06C755]/10"
             >
               <MessageCircle className="h-5 w-5" />
-              お問い合わせ（公式LINE）
+              お問い合わせ（ミシェルのLINE相談室）
             </a>
             <Link
               href="/admin"

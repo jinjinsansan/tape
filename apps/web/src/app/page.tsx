@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 
 import { AuthGate } from "@/components/auth-gate";
@@ -8,11 +9,11 @@ import { createSupabaseRouteClient } from "@/lib/supabase/route-client";
 import { getRouteUser, SupabaseAuthUnavailableError } from "@/lib/supabase/auth-helpers";
 
 export default async function Home() {
-  const newsItems = await fetchNamisapoNews(4);
   const cookieStore = cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   let sessionUser: User | null = null;
   let viewerRole: string | null = null;
+  let authUnavailable = false;
 
   try {
     sessionUser = await getRouteUser(supabase, "Home page");
@@ -26,11 +27,19 @@ export default async function Home() {
     }
   } catch (error) {
     if (error instanceof SupabaseAuthUnavailableError) {
+      authUnavailable = true;
       console.error("Supabase auth unavailable on Home page", error);
     } else {
       throw error;
     }
   }
+
+  // ログインしていない人には、ログイン画面の代わりに着地ページを見せる
+  if (!sessionUser && !authUnavailable) {
+    redirect("/start");
+  }
+
+  const newsItems = await fetchNamisapoNews(4);
 
   return (
     <AuthGate initialUser={sessionUser}>

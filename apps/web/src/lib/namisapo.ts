@@ -32,6 +32,7 @@ export async function fetchNamisapoNews(limit = 4, options: FetchOptions = {}): 
   try {
     const response = await fetch(`${NAMISAPO_BASE_URL}/?post_type=news`, {
       method: "GET",
+      signal: AbortSignal.timeout(3000),
       next: { revalidate: options.next?.revalidate ?? DEFAULT_REVALIDATE_SECONDS },
       headers: { "User-Agent": "TapeApp/1.0 (+https://namisapo.app)" },
     });
@@ -88,6 +89,7 @@ export async function fetchNamisapoBlogPosts(limit = 4, options: FetchOptions = 
 
     const response = await fetch(`${NAMISAPO_BASE_URL}/?${params.toString()}`, {
       method: "GET",
+      signal: AbortSignal.timeout(3000),
       headers: { "User-Agent": "TapeApp/1.0 (+https://namisapo.app)" },
       next: { revalidate: options.next?.revalidate ?? DEFAULT_REVALIDATE_SECONDS },
     });

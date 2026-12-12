@@ -1,5 +1,7 @@
 "use client";
 
+import { MedicalNote } from "@/components/medical-note";
+import { MEDICAL_NOTE_COURSE_SLUGS } from "@/lib/site-config";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -196,6 +198,10 @@ export function CourseDetailClient({ slug }: { slug: string }) {
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 コース一覧に戻る
               </Button>
+
+              {MEDICAL_NOTE_COURSE_SLUGS.includes(slug) && (
+                <MedicalNote variant="course" showContacts className="mb-6" />
+              )}
 
               <div className="space-y-6">
                 {/* Tags & Level */}

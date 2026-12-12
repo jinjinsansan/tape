@@ -1,5 +1,6 @@
 "use client";
 
+import { LINE_URL } from "@/lib/site-config";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { Wallet, TrendingUp, Clock, Gift, Users, Share2, Copy } from "lucide-react";
@@ -820,7 +821,7 @@ export function WalletClient() {
               詳細はNAMIDAサポート協会にお問い合わせください
             </p>
             <a
-              href="https://lin.ee/hwaj6UP"
+              href={LINE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#06C755] px-6 py-3 text-sm font-bold text-white hover:bg-[#06C755]/90 mb-3"

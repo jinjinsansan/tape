@@ -3,53 +3,13 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, Clock, MessageCircle, Shield, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarHeart, Clock, MessageCircle, Shield, Sparkles } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
+import { MedicalNote } from "@/components/medical-note";
+import { LINE_NAME, LINE_URL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-const LINE_URL = "https://lin.ee/vhrzGg7";
 const TITLE_FONT = "font-serif font-bold tracking-tight";
-
-const PLANS = [
-  {
-    key: "light",
-    name: "ライト",
-    price: "980",
-    features: [
-      { text: "ミシェルAI相談し放題", included: true },
-      { text: "あなた専用の記憶", included: true },
-      { text: "人物MAP", included: true },
-      { text: "仁さんに相談", included: false },
-    ],
-    cta: "ライトで始める",
-  },
-  {
-    key: "standard",
-    name: "スタンダード",
-    price: "1,980",
-    badge: "いちばん人気",
-    featured: true,
-    features: [
-      { text: "ミシェルAI相談し放題", included: true },
-      { text: "あなた専用の記憶", included: true },
-      { text: "人物MAP", included: true },
-      { text: "仁さんに相談（月10回）", included: true },
-    ],
-    cta: "スタンダードで始める",
-  },
-  {
-    key: "premium",
-    name: "プレミアム",
-    price: "2,980",
-    features: [
-      { text: "ミシェルAI相談し放題", included: true },
-      { text: "あなた専用の記憶", included: true },
-      { text: "人物MAP", included: true },
-      { text: "仁さんに相談（月20回）", included: true },
-    ],
-    cta: "プレミアムで始める",
-  },
-];
 
 export function MichelleLpClient() {
   const revealRefs = useRef<HTMLElement[]>([]);
@@ -108,7 +68,7 @@ export function MichelleLpClient() {
             <span className="text-[#ffe3c7]">ミシェルに話して。</span>
           </h1>
           <p className="mt-5 text-base leading-relaxed opacity-90 md:text-lg">
-            24時間365日。あなたの隣に、AIカウンセラー。
+            24時間365日。LINEで無料で話せる、AIカウンセラー。
           </p>
           <div className="mt-8">
             <a
@@ -117,7 +77,7 @@ export function MichelleLpClient() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-[#d59da9] px-8 py-4 text-base font-bold text-white shadow-lg shadow-[#d59da9]/30 transition hover:-translate-y-0.5 hover:bg-[#ce94a0]"
             >
-              今すぐ無料で始める
+              LINEで無料相談を始める
               <ArrowRight className="h-5 w-5" />
             </a>
           </div>
@@ -258,7 +218,7 @@ export function MichelleLpClient() {
                   { icon: Clock, title: "深夜でも即レス", desc: "2時でも3時でも。眠れない夜に、隣にいる。" },
                   { icon: Sparkles, title: "テープ式心理学で応答", desc: "あなたのテープを優しく見つけてくれる。" },
                   { icon: Shield, title: "誰にも知られない", desc: "友達や家族に言えないことも、話せる。" },
-                  { icon: MessageCircle, title: "感情日記と連携", desc: "毎日の気持ちを記録して、パターンを発見。" },
+                  { icon: MessageCircle, title: "LINEで無料", desc: "友だち追加するだけ。料金はかかりません。" },
                 ].map((item) => (
                   <div key={item.title} className="flex items-start gap-3">
                     <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-[#fdf1f4] text-[#d59da9]">
@@ -313,13 +273,16 @@ export function MichelleLpClient() {
               LINEで友だち追加して始める
             </a>
             <p className="mt-3 text-xs text-[#8b7a71]">
-              友だち追加するだけですぐに話せます
+              友だち追加するだけですぐに話せます。LINEでの相談は無料です。
+            </p>
+            <p className="mt-1 text-xs text-[#8b7a71]">
+              ミシェルはAIです。回答は人が確認していない場合があり、診断や治療ではありません。
             </p>
           </div>
         </div>
       </section>
 
-      {/* ===== Chapter 4: 7日間無料 ===== */}
+      {/* ===== Chapter 4: 無料で相談 ===== */}
       <section
         ref={addRevealRef}
         className="border-y border-[#f0e4d8] bg-gradient-to-r from-[#fdf1f4] via-[#fff5f8] to-[#fef7f5] px-4 py-20 md:py-28"
@@ -327,24 +290,18 @@ export function MichelleLpClient() {
         <div className="mx-auto max-w-3xl text-center">
           <SectionLabel>CHAPTER 4</SectionLabel>
           <h2 className={cn("mt-2 text-3xl text-[#51433c] md:text-4xl", TITLE_FONT)}>
-            まずは7日間、無料で体験
+            LINEでの相談は無料です
           </h2>
 
-          <div className="mx-auto mt-8 inline-flex items-center gap-2 rounded-full bg-[#d59da9] px-6 py-3 text-lg font-bold text-white shadow-lg shadow-[#d59da9]/25">
-            <Sparkles className="h-5 w-5" />
-            7日間 完全無料
-          </div>
-
-          <p className="mt-6 text-sm text-[#8b7a71]">
-            クレジットカード不要。いつでもキャンセルOK。
+          <p className="mt-6 text-sm leading-relaxed text-[#8b7a71]">
+            「{LINE_NAME}」を友だち追加すると、ミシェルにいつでも無料で相談できます。
           </p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
-              { num: "1", text: "無料登録（30秒）" },
-              { num: "2", text: "ミシェルと会話スタート" },
-              { num: "3", text: "感情日記をつける" },
-              { num: "4", text: "7日後にプランを選ぶ" },
+              { num: "1", text: "LINEで友だち追加" },
+              { num: "2", text: "今の気持ちを送る" },
+              { num: "3", text: "ミシェルが返事をします" },
             ].map((step) => (
               <div
                 key={step.num}
@@ -363,91 +320,44 @@ export function MichelleLpClient() {
               href={LINE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#d59da9] px-8 py-4 text-base font-bold text-white shadow-lg shadow-[#d59da9]/30 transition hover:-translate-y-0.5 hover:bg-[#ce94a0]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#06C755] px-8 py-4 text-base font-bold text-white shadow-lg shadow-[#06C755]/25 transition hover:-translate-y-0.5 hover:bg-[#05b64c]"
             >
-              今すぐ無料で始める
+              LINEで無料相談を始める
               <ArrowRight className="h-5 w-5" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* ===== Chapter 5: プラン ===== */}
+      {/* ===== Chapter 5: 人のカウンセラー・医療の添え書き ===== */}
       <section ref={addRevealRef} className="px-4 py-20 md:py-28">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <SectionLabel>CHAPTER 5</SectionLabel>
-            <h2 className={cn("mt-2 text-3xl text-[#51433c] md:text-4xl", TITLE_FONT)}>
-              プランを選ぼう
+        <div className="mx-auto max-w-3xl space-y-8">
+          <div className="rounded-4xl border border-[#f0e4d8] bg-white/90 p-6 text-center shadow-[0_18px_38px_rgba(81,67,60,0.07)] md:p-8">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fdeef1] text-[#ca5a58]">
+              <CalendarHeart className="h-6 w-6" />
+            </div>
+            <h2 className={cn("mt-4 text-2xl text-[#51433c]", TITLE_FONT)}>
+              人のカウンセラーと話したいとき
             </h2>
-            <p className="mt-3 text-sm text-[#8b7a71]">
-              7日間の無料体験後、続けたいプランを選択
+            <p className="mt-3 text-sm leading-relaxed text-[#8b7a71]">
+              テープ式心理学のカウンセラーに、オンラインで相談できます。
+              <br />
+              単発60分 11,000円（税込）
             </p>
+            <Link
+              href="/counselor"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#d59da9] px-8 py-3 text-sm font-bold text-white shadow-lg shadow-[#d59da9]/25 transition hover:-translate-y-0.5 hover:bg-[#ce94a0]"
+            >
+              受付中のカウンセラーを見る
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {PLANS.map((plan) => (
-              <div
-                key={plan.key}
-                className={cn(
-                  "relative rounded-4xl border-2 p-6 transition-all",
-                  plan.featured
-                    ? "border-[#d59da9] bg-gradient-to-b from-[#fdf1f4] to-white shadow-lg shadow-[#d59da9]/10"
-                    : "border-[#f0e4d8] bg-white/90 shadow-[0_18px_38px_rgba(81,67,60,0.07)]"
-                )}
-              >
-                {plan.badge && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#d59da9] px-4 py-1 text-xs font-bold text-white">
-                    {plan.badge}
-                  </span>
-                )}
-                <p className="text-[10px] font-semibold text-[#d59da9]">7日間無料</p>
-                <div className="mt-1 flex items-baseline gap-1">
-                  <span className={cn("text-3xl text-[#51433c]", TITLE_FONT)}>
-                    ¥{plan.price}
-                  </span>
-                  <span className="text-sm text-[#8b7a71]">/月</span>
-                </div>
-                <p className="mt-1 text-sm font-bold text-[#51433c]">{plan.name}</p>
-                <ul className="mt-4 space-y-2">
-                  {plan.features.map((f) => (
-                    <li key={f.text} className="flex items-start gap-2 text-sm">
-                      {f.included ? (
-                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#d59da9]" />
-                      ) : (
-                        <span className="mt-0.5 inline-block h-4 w-4 flex-shrink-0 text-center text-[#ccc]">
-                          —
-                        </span>
-                      )}
-                      <span className={f.included ? "text-[#51433c]" : "text-[#bbb]"}>
-                        {f.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/michelle/subscribe"
-                  className={cn(
-                    "mt-6 block rounded-full py-3 text-center text-sm font-bold transition hover:-translate-y-0.5",
-                    plan.featured
-                      ? "bg-[#d59da9] text-white shadow-lg shadow-[#d59da9]/25 hover:bg-[#ce94a0]"
-                      : "border border-[#f0e4d8] bg-white text-[#51433c] hover:bg-[#fff6ed]"
-                  )}
-                >
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
-          </div>
+          <MedicalNote variant="general" showContacts />
 
-          <p className="mt-8 text-center text-xs text-[#8b7a71]">
-            ※ 7日間無料体験後に料金が発生します。いつでもキャンセル可能。
-          </p>
-
-          {/* かんじょうにっきリンク */}
-          <div className="mt-10 rounded-3xl border border-[#f0e4d8] bg-white/80 p-6 text-center">
+          <div className="rounded-3xl border border-[#f0e4d8] bg-white/80 p-6 text-center">
             <p className="text-sm text-[#8b7a71]">
-              ミシェルAIは「かんじょうにっき」のサービスのひとつです
+              ミシェルは「かんじょうにっき」のサービスのひとつです
             </p>
             <Link
               href="/"

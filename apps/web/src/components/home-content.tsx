@@ -9,9 +9,7 @@ import {
   Bot,
   Briefcase,
   CalendarHeart,
-  ExternalLink,
   FileText,
-  Globe,
   LineChart,
   LogOut,
   MessageCircle,
@@ -27,6 +25,7 @@ import {
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_NAME_EN, SITE_NAME_JP, SITE_TITLE_FONT_CLASS } from "@/lib/branding";
 import type { NamisapoNewsItem } from "@/lib/namisapo";
+import { LINE_URL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 type ShortcutCategory = "primary" | "social" | "admin";
@@ -87,8 +86,8 @@ const APP_SHORTCUTS: AppShortcut[] = [
     category: "primary"
   },
   {
-    title: "ミシェルAI",
-    subtitle: "24時間AI心理カウンセラー",
+    title: "ミシェルに相談",
+    subtitle: "LINEで無料・AIが応答",
     href: "/michelle-lp",
     icon: Bot,
     bubbleClass: "bg-[#eef7f3] text-[#1c8f65]",
@@ -127,8 +126,8 @@ const APP_SHORTCUTS: AppShortcut[] = [
     category: "primary"
   },
   {
-    title: "ライブ勉強会",
-    subtitle: "毎週月曜20:00",
+    title: "過去の配信",
+    subtitle: "勉強会の録画を見る",
     href: "/live",
     icon: Radio,
     bubbleClass: "bg-[#ffe7f1] text-[#d72670]",
@@ -160,17 +159,8 @@ const APP_SHORTCUTS: AppShortcut[] = [
     actionType: "signout"
   },
   {
-    title: "公式サイト",
-    subtitle: "協会ニュースはこちら",
-    href: "https://web.namisapo.com/",
-    icon: Globe,
-    bubbleClass: "bg-[#eef3ff] text-[#3556c6]",
-    category: "social",
-    isExternal: true
-  },
-  {
     title: "YouTube",
-    subtitle: "ライブ配信を見る",
+    subtitle: "動画を見る",
     href: "https://www.youtube.com/@namisapo/streams",
     icon: Youtube,
     bubbleClass: "bg-[#fff1f0] text-[#f02d2d]",
@@ -187,9 +177,9 @@ const APP_SHORTCUTS: AppShortcut[] = [
     isExternal: true
   },
   {
-    title: "公式LINE",
-    subtitle: "限定通知を受け取る",
-    href: "https://lin.ee/xwy2PhU",
+    title: "ミシェルのLINE相談室",
+    subtitle: "無料相談・お問い合わせ",
+    href: LINE_URL,
     icon: MessageCircle,
     bubbleClass: "bg-[#e6faec] text-[#15b159]",
     category: "social",
@@ -281,16 +271,13 @@ export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
         </div>
 
         <div className="space-y-6">
+          {newsItems && newsItems.length > 0 && (
           <section className="rounded-4xl border border-[#f0e4d8] bg-white/90 p-6 text-left shadow-[0_18px_38px_rgba(81,67,60,0.04)]">
             <header className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#b29f95]">協会ニュース</p>
               <h2 className={cn("text-2xl text-[#51433c]", SITE_TITLE_FONT_CLASS)}>最近の協会活動実績</h2>
-              <p className="text-sm text-[#8b7a71]">詳しくは公式サイトをご確認ください。</p>
             </header>
             <div className="mt-4 divide-y divide-[#f0e4d8]">
-              {(!newsItems || newsItems.length === 0) && (
-                <p className="py-6 text-sm text-[#8b7a71]">最新のお知らせは協会サイトでご確認ください。</p>
-              )}
               {newsItems?.map((item) => (
                 <a
                   key={item.url}
@@ -311,35 +298,22 @@ export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
                 </a>
               ))}
             </div>
-            <div className="mt-4 flex justify-end">
-              <Link
-                href="https://web.namisapo.com/?post_type=news"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#b06a3b]"
-              >
-                協会サイトでもっと見る
-                <ExternalLink className="h-3.5 w-3.5" />
-              </Link>
-            </div>
           </section>
+          )}
 
           <section className="rounded-4xl border border-[#f0e4d8] bg-gradient-to-r from-rose-100/80 via-amber-50 to-sky-100/80 p-6 text-left shadow-[0_22px_45px_rgba(95,59,31,0.08)]">
             <div className="space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#b06a3b]">週次ライブ</p>
-              <div>
-                <p className="text-sm font-semibold text-[#b06a3b]">毎週月曜 20:00｜無料ライブ勉強会</p>
-                <h2 className={cn("mt-2 text-2xl text-[#513c32]", SITE_TITLE_FONT_CLASS)}>テープ式心理学を“実例で”学べます（質問もOK）</h2>
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#b06a3b]">過去の配信</p>
+              <h2 className={cn("text-2xl text-[#513c32]", SITE_TITLE_FONT_CLASS)}>テープ式心理学を“実例で”学べる勉強会の録画</h2>
               <p className="text-sm text-[#8b7a71]">
-                リアルタイムでテープ式心理学のケーススタディを紹介しながら、いただいた質問にもその場でお答えします。
+                ライブ勉強会は終了しました。これまでの配信は、いつでも無料で見られます。
               </p>
               <div>
                 <Link
                   href="/live"
                   className="inline-flex items-center justify-center rounded-full bg-[#e53564] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#e53564]/40 transition hover:-translate-y-0.5 hover:bg-[#c92d58]"
                 >
-                  勉強会の詳細を見る
+                  過去の配信を見る
                 </Link>
               </div>
             </div>
