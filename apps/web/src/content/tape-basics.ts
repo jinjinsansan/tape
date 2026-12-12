@@ -274,6 +274,7 @@ export const LESSONS: Lesson[] = [
     title: "ガムテープ（思い込み）とは",
     lead: "同じことで何度も苦しくなるのは、テープが意味づけを決めているからです。",
     minutes: 5,
+    youtubeId: "c0IKDXUn_TI",
     sections: [
       {
         heading: "ガムテープの正体",

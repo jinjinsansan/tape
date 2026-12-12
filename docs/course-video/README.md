@@ -48,6 +48,8 @@ python3 tools/explainer_pipeline.py explainers/kzNN --from beats       # beats�
 - 図解の小さい人（P の絵）は服を書かないと肌着のようになる。「wearing a beige cardigan, full body」と書く。
 - 「living room / sofa」と部屋を書くと、サキひとりの絵でも知らない男の人が出た（第3回）。「close shot, nobody else, upper body filling the frame, plain curtain / plain blurred background」にすると出ない。
 - 図解に5つ並べる型はない。5つの物は remember（3つ）＋ compare（2つ）の2枚に分けるとはみ出さない（第3回）。
+- 親と子の2人の絵に、知らない男の人が出た（第4回）。親は「手前にぼかした後ろ頭と肩だけ・顔は見せない」、子を主役にして「Exactly two people, no men, plain wall」と書くと出ない。
+- 図解 remember の lines は、2行の箱と1行の箱を混ぜると間がそろわない。3つとも同じ行数にする。tag が長いと h1 が折れるので tag は短く（第4回）。
 
 ## YouTube への上げ方（限定公開・仁さん決定 12/12）
 本編 `videos/kzNN.mp4` だけを **限定公開（unlisted）** で上げる。公開・予約公開はしない（`--privacy public`・`--publish-at`・`schedule` は使わない）。
