@@ -46,6 +46,8 @@ python3 tools/explainer_pipeline.py explainers/kzNN --from beats       # beats�
 - 絵が「Your output has been flagged」で1枚だけ描かれないことがある（一覧に無い番号を探す）。shots.txt の文を言いかえて、その番号だけ描き直す。
 - 傘・手元だけの no-ref の絵にも知らない人の顔が出た。主人公サキの上半身（Only SAKI in the scene, upper body）にすると安定する。
 - 図解の小さい人（P の絵）は服を書かないと肌着のようになる。「wearing a beige cardigan, full body」と書く。
+- 「living room / sofa」と部屋を書くと、サキひとりの絵でも知らない男の人が出た（第3回）。「close shot, nobody else, upper body filling the frame, plain curtain / plain blurred background」にすると出ない。
+- 図解に5つ並べる型はない。5つの物は remember（3つ）＋ compare（2つ）の2枚に分けるとはみ出さない（第3回）。
 
 ## YouTube への上げ方（限定公開・仁さん決定 12/12）
 本編 `videos/kzNN.mp4` だけを **限定公開（unlisted）** で上げる。公開・予約公開はしない（`--privacy public`・`--publish-at`・`schedule` は使わない）。

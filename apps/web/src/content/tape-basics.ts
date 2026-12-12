@@ -188,6 +188,7 @@ export const LESSONS: Lesson[] = [
     title: "5つのネガティブな感情",
     lead: "「なんとなく苦しい」を、5つの種類に分けて見ていきます。",
     minutes: 5,
+    youtubeId: "zT6mPbpPuWY",
     sections: [
       {
         heading: "ネガティブは、悪いものではない",
