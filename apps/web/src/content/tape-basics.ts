@@ -103,6 +103,7 @@ export const LESSONS: Lesson[] = [
     title: "感情が生まれる3つのステップ",
     lead: "出来事と感情のあいだには、必ず「意味づけ」があります。",
     minutes: 5,
+    youtubeId: "YKxMYadqi3U",
     sections: [
       {
         heading: "出来事 → 意味づけ → 感情",

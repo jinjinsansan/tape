@@ -31,19 +31,66 @@ python3 tools/explainer_pipeline.py explainers/kzNN --from beats       # beats�
 描き直しは `python3 tools/batch_images.py explainers/kzNN N5`。
 
 ## 講座向けに変えた点
-- **`--upload` は付けない**（YouTube に上げない）。動画の置き場所は仁さんに確認中。
-- ショート・youtube/*.md・thumbs.json・chapters.txt は作らない。
+- パイプラインの **`--upload` は付けない**（ショート前提・非公開で上がるため）。本編だけを下の「YouTube への上げ方」で限定公開にする。
+- ショート・thumbs.json・chapters.txt は作らない（`short/short.json` が無ければ short の段は自動で飛ぶ）。
 - 台本の形：共感 → 今日学ぶこと → 中身（図解）→ ある女性の話（架空・サキ）→ 医療の一文 → まとめ3つ → 次回予告 → LINE。
   約1,700字（4〜5分）。中身は tape-basics.ts の該当回から。治療・診断・効果の約束は書かない。
 - 図解の字は `diagrams.json` の letter を "k" に（scenes.txt では k0, k1…）。表紙の sub は「はじめての講座　第N回」。
 - 読み：「仁」は「じん」、年は「二千二十三年」と書く（読み違い防止）。
 
-## つまずいた所（第1回）
+## つまずいた所（第1回・第2回）
 - style.txt の見本の絵に男女2人が写っているため、「人のいない部屋」の絵（no-ref）には
   その2人が出てしまう。人のいない場面は、手元・物のアップにするか、図解にする。
 - 主人公が別人に描かれたら、shots.txt の文に見た目（brown bob with bangs, beige cardigan, blue lanyard）を足して描き直す。
 
+- 絵が「Your output has been flagged」で1枚だけ描かれないことがある（一覧に無い番号を探す）。shots.txt の文を言いかえて、その番号だけ描き直す。
+- 傘・手元だけの no-ref の絵にも知らない人の顔が出た。主人公サキの上半身（Only SAKI in the scene, upper body）にすると安定する。
+- 図解の小さい人（P の絵）は服を書かないと肌着のようになる。「wearing a beige cardigan, full body」と書く。
+
+## YouTube への上げ方（限定公開・仁さん決定 12/12）
+本編 `videos/kzNN.mp4` だけを **限定公開（unlisted）** で上げる。公開・予約公開はしない（`--privacy public`・`--publish-at`・`schedule` は使わない）。
+1. anger に `youtube/kzNN.md` を作る（`## 題` と `## 概要欄` の2つの見出しが要る。形は下。回の番号・題・2行目の説明だけ変える）。
+2. 上げる（認証は環境変数 YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN。値は表示しない）。
+```
+python3 -X utf8 tools/youtube_upload.py upload kzNN --privacy unlisted --dry-run   # 題と概要欄の確認だけ
+python3 -X utf8 tools/youtube_upload.py upload kzNN --privacy unlisted             # 送る。動画IDが出る
+```
+   表示は「https://youtube.com/shorts/ID」と出るが、横長の本編なので `https://youtu.be/ID` で見られる。
+   サムネイルは4秒目のコマが自動で付く。記録は anger の `youtube/uploads.json`（commit しない）。同じ回の2度目は止まる。
+3. 確かめる（privacyStatus が unlisted であること）。
+```
+python3 - <<'PY'
+import sys; sys.path.insert(0, "tools"); import youtube_upload as y
+tok = y.access_token(y.load_secrets())
+it = y.api(tok, "videos", part="snippet,status,contentDetails", id="動画ID")["items"][0]
+print(it["snippet"]["title"], it["status"]["privacyStatus"], it["contentDetails"]["duration"])
+PY
+```
+4. tape の `apps/web/src/content/tape-basics.ts` の該当回に `youtubeId: "動画ID"` を1行足す（下）。
+
+`youtube/kzNN.md` の形（第1回・第2回と同じ）：
+```
+## 題（100字以内）
+【はじめての講座 第N回】（回の題）｜（ひとことの説明）
+
+## 概要欄
+無料の講座「テープ式心理学 はじめての講座」の第N回です。
+（この回の中身を2〜3文で）
+
+▼講座のページ（文章で読む・全7回・無料）
+https://namisapo.app/learn
+
+▼ひとりで向き合うのがつらいときは、ミシェルにLINEで無料相談（友だち追加）
+https://line.me/R/ti/p/@231bgxmq
+
+※例え話の人物は、架空の人です。
+※語りはテープ式心理学のカウンセラー本人の声を AI で合成しています。絵は AI で作成しています。監修：NAMIDAサポート協会（テープ式心理学）
+※テープ式心理学は医療の代わりになるものではありません。眠れない日や食べられない日が続くときは、医療機関にも相談してください。通院やお薬を自分の判断でやめないでください。
+
+#テープ式心理学 #ミシェルのLINE相談室
+```
+
 ## サイトへの載せ方（仁さん決定 12/12）
-YouTube に「限定公開」で上げ、講座ページに埋め込む。**アップは仁さんが言うまでしない。**
+YouTube に「限定公開」で上げ、講座ページに埋め込む（上げ方は上）。
 上げたら `apps/web/src/content/tape-basics.ts` の該当回に `youtubeId: "動画ID"` を1行足すだけで、
 `/learn/<slug>` の題の下に動画が出る（入れていない回は文章だけ）。
