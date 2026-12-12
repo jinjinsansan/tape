@@ -1,7 +1,6 @@
 /** サブスクリプション管理 — トライアル・課金チェック */
 
 import { supabase } from "./supabase.js";
-import { env } from "./env.js";
 
 export type AccessStatus = "trial" | "active" | "expired";
 
@@ -62,31 +61,25 @@ export async function checkAccess(sessionId: string): Promise<AccessResult> {
   return { status: "expired" };
 }
 
+// 2026-12: 有料の月額プランは終了。ミシェルへの相談は「ミシェルのLINE相談室」（@231bgxmq・無料）に一本化した。
+// このボットは引退予定のため、有料プランの案内は出さない。
+const NEW_LINE_URL = "https://line.me/R/ti/p/%40231bgxmq";
+
 export function buildTrialNotice(
-  displayName: string | null,
-  remainingDays: number,
+  _displayName: string | null,
+  _remainingDays: number,
 ): string | null {
-  const name = displayName ?? "あなた";
-  if (remainingDays === 1) {
-    return (
-      `${name}さん、無料体験期間が明日で終了します 🌸\n\n` +
-      `ミシェルとの会話を続けたい場合は、月額980円のサブスクリプションをご検討ください。\n\n` +
-      `→ ${env.SUBSCRIBE_URL}`
-    );
-  }
   return null;
 }
 
 export function buildExpiredMessage(
   displayName: string | null,
-  sessionId: string,
+  _sessionId: string,
 ): string {
   const name = displayName ?? "あなた";
   return (
-    `${name}さん、無料体験期間が終了しました。\n\n` +
-    `ミシェルは${name}さんのことを覚えています。\n` +
-    `これからも${name}さん専用の心理カウンセラーとして、ずっとそばにいたいです 🌸\n\n` +
-    `月額980円で、いつでも好きなだけ相談できます。\n\n` +
-    `→ ${env.SUBSCRIBE_URL}?sid=${sessionId}`
+    `${name}さん、こちらのアカウントでの相談は終了しました。\n\n` +
+    `ミシェルへの相談は、新しい「ミシェルのLINE相談室」で、無料で続けられます 🌸\n\n` +
+    `→ ${NEW_LINE_URL}`
   );
 }
