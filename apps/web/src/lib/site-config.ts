@@ -28,5 +28,8 @@ export const EMERGENCY_CONTACTS: { name: string; tel: string; note: string }[] =
   { name: "こころの健康相談統一ダイヤル", tel: "0570-064-556", note: "お住まいの地域の窓口につながります" }
 ];
 
+/** 非公開にする講座（作り直すまで一覧にも個別ページにも出さない） */
+export const HIDDEN_COURSE_SLUGS = ["psychiatry-cancel"];
+
 /** 添え書きを出す講座 */
 export const MEDICAL_NOTE_COURSE_SLUGS = ["psychiatry-cancel"];

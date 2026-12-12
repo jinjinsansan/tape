@@ -1,15 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import localFont from "next/font/local";
-import { ArrowRight, CalendarHeart, Clock, Heart, Lock, PlayCircle } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarHeart, Clock, Heart, Lock } from "lucide-react";
+import { shippori } from "@/lib/fonts";
 import { MedicalNote } from "@/components/medical-note";
 import { LINE_NAME, LINE_URL, OPERATOR_NAME } from "@/lib/site-config";
-
-const shippori = localFont({
-  src: [{ path: "../fonts/shippori-mincho-700.woff2", weight: "700", style: "normal" }],
-  variable: "--font-shippori",
-  display: "swap"
-});
 
 const TITLE = "font-serif font-bold tracking-tight";
 
@@ -149,16 +143,16 @@ export function StartContent() {
           <h2 className={`${TITLE} text-center text-2xl text-[#51433c]`}>ほかの入口もあります</h2>
           <div className="mt-6 space-y-4">
             <Link
-              href="/courses"
+              href="/learn"
               className="flex items-center gap-4 rounded-[28px] bg-white p-5 shadow-[0_12px_30px_rgba(81,67,60,0.08)] transition active:scale-[0.99]"
             >
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ffe9d6] to-[#ffd7b8] text-[#b06a3b]">
-                <PlayCircle className="h-7 w-7" />
+                <BookOpen className="h-7 w-7" />
               </span>
               <div className="flex-1">
                 <p className="text-[11px] font-bold text-[#b06a3b]">無料</p>
-                <h3 className="text-base font-bold text-[#51433c]">無料の動画で学ぶ</h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#8b7a71]">心の仕組みを、自分のペースで。</p>
+                <h3 className="text-base font-bold text-[#51433c]">無料の講座で学ぶ</h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#8b7a71]">心の仕組みと3つのワーク。全7回・登録なしで読めます。</p>
               </div>
               <ArrowRight className="h-5 w-5 shrink-0 text-[#c9b6a8]" />
             </Link>

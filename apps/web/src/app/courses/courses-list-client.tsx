@@ -110,6 +110,17 @@ export function CoursesListClient() {
 
       {/* Courses Grid */}
       <section className="container mx-auto px-4 py-8 sm:py-12 md:py-16">
+        <Link
+          href="/learn"
+          className="mx-auto mb-8 flex max-w-7xl items-center justify-between gap-4 rounded-3xl border-2 border-tape-beige bg-white p-6 shadow-sm transition hover:border-tape-orange"
+        >
+          <span>
+            <span className="inline-flex items-center rounded-full bg-tape-brown px-3 py-1 text-xs font-bold text-white">無料・登録なし</span>
+            <span className="mt-2 block text-lg font-bold text-tape-brown">テープ式心理学 はじめての講座（読む講座・全7回）</span>
+            <span className="mt-1 block text-sm text-tape-light-brown">心の仕組みと、今日からできる3つのワークを学べます。</span>
+          </span>
+          <ArrowRight className="h-5 w-5 shrink-0 text-tape-orange" />
+        </Link>
         <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
           {courses.map((course) => (
             <Card
