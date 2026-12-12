@@ -33,6 +33,25 @@ const nextConfig = {
       }
     ]
   },
+  async redirects() {
+    // ミシェルのサイト版・有料プランは終了。LINEの無料相談の案内ページへ送る。
+    const toMichelleLp = [
+      "/michelle",
+      "/michelle/chat",
+      "/michelle/attraction",
+      "/michelle/attraction/chat",
+      "/michelle/subscribe",
+      "/michelle/cancel"
+    ].map((source) => ({ source, destination: "/michelle-lp", permanent: false }));
+    return [
+      ...toMichelleLp,
+      // 非公開にした旧無料講座は、新しい無料講座へ
+      { source: "/courses/psychiatry-cancel", destination: "/learn", permanent: false },
+      { source: "/courses/psychiatry-cancel/:path*", destination: "/learn", permanent: false },
+      // 旧LPは新しい着地ページへ
+      { source: "/lp", destination: "/start", permanent: false }
+    ];
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

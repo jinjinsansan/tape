@@ -1,5 +1,6 @@
 "use client";
 
+import { LINE_URL } from "@/lib/site-config";
 import { useEffect, useRef } from "react";
 import { ArrowRight, Clock, TrendingDown, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -603,7 +604,7 @@ export function ForBusinessClient() {
 
             <div style={{ marginTop: 36 }}>
               <a
-                href="https://lin.ee/ykOLfBH"
+                href={LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/server/supabase";
 import { getRouteUser } from "@/server/auth";
 import { isPrivilegedUser } from "@/server/services/roles";
+import { HIDDEN_COURSE_SLUGS } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +37,9 @@ export async function GET() {
 
     const purchaseSet = new Set(purchases.map((p) => p.course_id));
 
-    const coursesWithPurchaseStatus = (courses || []).map((course) => ({
+    const coursesWithPurchaseStatus = (courses || [])
+      .filter((course) => !HIDDEN_COURSE_SLUGS.includes(course.slug))
+      .map((course) => ({
       id: course.id,
       slug: course.slug,
       title: course.title,

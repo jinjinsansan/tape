@@ -184,6 +184,12 @@ export function CoursePurchaseModal({
           <div className="text-xs text-center text-tape-light-brown space-y-1">
             <p>購入後すぐにコースにアクセスできます</p>
             <p>決済は安全に暗号化されています</p>
+            <p>動画コンテンツのため、購入後の返金はできません</p>
+            <p>
+              <a href="/legal/tokushoho" target="_blank" rel="noreferrer" className="underline">
+                特定商取引法に基づく表示
+              </a>
+            </p>
           </div>
         </div>
       </div>

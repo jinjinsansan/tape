@@ -91,12 +91,11 @@ async function handleEvent(event: WebhookEvent): Promise<void> {
     // ── 解約・キャンセル案内 ──
     const cancelKeywords = ["解約", "キャンセル", "退会", "やめたい", "解約したい", "サブスク解約"];
     if (cancelKeywords.some((kw) => userMessage.includes(kw)) && !contactMode.get(userId)) {
-      const cancelUrl = `https://namisapo.app/michelle/cancel?sid=${session.id}`;
       await client.replyMessage({
         replyToken,
         messages: [{
           type: "text",
-          text: `解約をご検討中なんだね...。\n寂しいけど、あなたの気持ちを大切にしたいです 🌸\n\n以下のリンクからお手続きいただけます：\n\n→ ${cancelUrl}\n\n解約後も会話の記憶はずっと残してるから、いつでも戻ってきてね。`,
+          text: "月額プランは終了しました。新しいお支払いは発生しません 🌸\n\nもしお支払いが続いている場合は、お手数ですが lselfloveself@gmail.com までご連絡ください。すぐに確認します。",
         }],
       });
       return;
@@ -121,7 +120,7 @@ async function handleEvent(event: WebhookEvent): Promise<void> {
           replyToken,
           messages: [{
             type: "text",
-            text: "「仁さんに相談」はスタンダードプラン以上の機能です 🌸\n\n・スタンダード（¥1,980/月）→ 月10回\n・プレミアム（¥2,980/月）→ 月20回\n\n→ https://namisapo.app/michelle/subscribe" + (session.id ? `?sid=${session.id}` : ""),
+            text: "こちらのアカウントでの「仁さんに相談」は終了しました 🌸\n\nミシェルへの相談は、新しい「ミシェルのLINE相談室」で無料で続けられます。\n→ https://line.me/R/ti/p/%40231bgxmq",
           }],
         });
         return;

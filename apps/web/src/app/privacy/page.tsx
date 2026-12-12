@@ -1,3 +1,5 @@
+import { LEGAL_UPDATED_AT, LINE_NAME, OPERATOR_EMAIL, OPERATOR_NAME } from "@/lib/site-config";
+
 export default function PrivacyPage() {
   const sections = [
     {
@@ -18,7 +20,7 @@ export default function PrivacyPage() {
     },
     {
       title: "5. お問い合わせ",
-      body: "開示・訂正・削除のご希望は、お問い合わせフォームまたは公式LINEよりご連絡ください。"
+      body: `本サービスは${OPERATOR_NAME}が運営しています。開示・訂正・削除のご希望は、メール（${OPERATOR_EMAIL}）またはLINE「${LINE_NAME}」のメニュー「人に問い合わせる」よりご連絡ください。`
     }
   ];
 
@@ -38,7 +40,7 @@ export default function PrivacyPage() {
               <p className="leading-relaxed text-tape-brown/90">{section.body}</p>
             </article>
           ))}
-          <p className="text-xs text-tape-light-brown">最終更新日: 2024年12月13日</p>
+          <p className="text-xs text-tape-light-brown">最終更新日: {LEGAL_UPDATED_AT}</p>
         </section>
       </div>
     </main>

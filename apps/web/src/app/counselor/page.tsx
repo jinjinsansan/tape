@@ -29,6 +29,11 @@ export default function CounselorsPage() {
 
           <section className="space-y-6">
             <CounselorsListClient />
+            <p className="text-center text-xs text-[#8b7a71]">
+              料金・お支払い・キャンセルについては
+              <Link href="/legal/tokushoho" className="underline">特定商取引法に基づく表示</Link>
+              をご覧ください。
+            </p>
           </section>
         </div>
       </main>
