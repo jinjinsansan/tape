@@ -546,6 +546,7 @@ export const LESSONS: Lesson[] = [
     title: "ワーク③ ピールダウンと、感情のゆるめ方",
     lead: "玉ねぎの皮をむくように、感情を一枚ずつ見ていきます。",
     minutes: 6,
+    youtubeId: "K3vlc7_TUJs",
     sections: [
       {
         heading: "ピールダウンとは",
