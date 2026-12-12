@@ -459,6 +459,7 @@ export const LESSONS: Lesson[] = [
     title: "ワーク② なりたい私",
     lead: "本当の願いを言葉にすると、その裏にあるテープが見えてきます。",
     minutes: 4,
+    youtubeId: "QbLNhZqc79Q",
     sections: [
       {
         heading: "誰もが、幸せになりたいと思っている",

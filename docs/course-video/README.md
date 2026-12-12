@@ -52,6 +52,8 @@ python3 tools/explainer_pipeline.py explainers/kzNN --from beats       # beats�
 - 図解 remember の lines は、2行の箱と1行の箱を混ぜると間がそろわない。3つとも同じ行数にする。tag が長いと h1 が折れるので tag は短く（第4回）。
 - 家の場面は「no lanyard」と書くだけでは名札ひもが出ることがある（人物表に写っているため）。「NO lanyard and NO ID card, nothing hanging around her neck, bare blouse collar」と書いて、その番号だけ描き直すと消える（第5回）。
 - 1文だけの短い声のかたまりは voice_check で「別人の声（近さ0.6弱）」になりやすい。`out/cache/` のその文の wav を消して voice をやり直すと直る（ほかは再利用で数分）（第5回）。
+- 描き直しが「HTTP Error 429」で止まることがある。1〜2分待って同じ命令をもう一度（第6回）。
+- スマホは「seen from the back」だけだと画面が見える。「we see only the plain back of the phone, the screen faces her」と書く。机の上の紙に字のような線が出たら「chest up, no table surface visible」にする（第6回）。
 
 ## YouTube への上げ方（限定公開・仁さん決定 12/12）
 本編 `videos/kzNN.mp4` だけを **限定公開（unlisted）** で上げる。公開・予約公開はしない（`--privacy public`・`--publish-at`・`schedule` は使わない）。
