@@ -374,6 +374,7 @@ export const LESSONS: Lesson[] = [
     title: "ワーク① 感情日記",
     lead: "1日2行。自分の心を「見る」練習です。",
     minutes: 4,
+    youtubeId: "Khz-pt1ZkuQ",
     sections: [
       {
         heading: "感情日記とは",
