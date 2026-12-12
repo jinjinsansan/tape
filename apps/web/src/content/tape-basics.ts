@@ -38,6 +38,7 @@ export const LESSONS: Lesson[] = [
     title: "テープ式心理学とは",
     lead: "心に貼りついた「思い込みの言葉」に気づき、ゆるめていくための考え方です。",
     minutes: 4,
+    youtubeId: "STTK-iKBVIs",
     sections: [
       {
         heading: "「テープ」は、心に貼りついた思い込みの言葉",
