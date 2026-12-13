@@ -727,10 +727,6 @@ export const LESSONS: Lesson[] = [
             ]
           },
           {
-            type: "p",
-            text: "1回ずつ（1回 6,000円）買うこともできます。その場合はサイトのウォレットから購入します。"
-          },
-          {
             type: "cta",
             label: "育成講座のページを見る",
             href: "/courses/counselor-training",

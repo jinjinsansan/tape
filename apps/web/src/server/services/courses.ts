@@ -8,13 +8,17 @@ import { getSupabaseAdminClient } from "@/server/supabase";
 import { isPrivilegedUser } from "@/server/services/roles";
 
 export const INSTALLMENT_COURSE_CONFIGS = {
+  // 育成講座は 1回ずつの購入をやめた（2026-12-13・全11回 29,800円のみ）。
+  // すでに 1回ずつ買った人の視聴は残すため、設定は消さずに purchasable: false にする。
   "counselor-training": {
     lessonPriceYen: 6000,
-    lessonPriceCents: 6000 * 100
+    lessonPriceCents: 6000 * 100,
+    purchasable: false
   },
   "attraction-permit": {
     lessonPriceYen: 1500,
-    lessonPriceCents: 1500 * 100
+    lessonPriceCents: 1500 * 100,
+    purchasable: true
   }
 } as const;
 

@@ -12,7 +12,7 @@ export async function POST(_: Request, { params }: { params: { slug: string } })
   try {
     const { slug } = params;
     const installmentConfig = getInstallmentCourseConfig(slug);
-    if (!installmentConfig) {
+    if (!installmentConfig || !installmentConfig.purchasable) {
       return NextResponse.json({ error: "このコースでは分割購入は利用できません" }, { status: 400 });
     }
 

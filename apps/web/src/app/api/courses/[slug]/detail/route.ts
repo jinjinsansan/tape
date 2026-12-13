@@ -109,7 +109,7 @@ export async function GET(_: Request, { params }: { params: { slug: string } }) 
       }
 
       installmentInfo = {
-        enabled: true,
+        enabled: installmentConfig.purchasable,
         priceYen: installmentConfig.lessonPriceYen,
         unlockedLessonCount,
         totalLessons
