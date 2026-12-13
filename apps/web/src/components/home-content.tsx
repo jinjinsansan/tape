@@ -17,9 +17,12 @@ import {
   Sparkles,
   UserCircle,
   Users,
-  Youtube
+  Youtube,
+  ArrowRight,
+  Play
 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
+import { COURSE_TITLE, LESSONS, type Lesson } from "@/content/tape-basics";
 import { SITE_NAME_EN, SITE_NAME_JP, SITE_TITLE_FONT_CLASS } from "@/lib/branding";
 import type { NamisapoNewsItem } from "@/lib/namisapo";
 import type { YouTubeChannelFeed } from "@/lib/youtube-channels";
@@ -181,6 +184,8 @@ export function HomeContent({ newsItems, viewerRole, youtubeChannels = [] }: Hom
           <h1 className={cn("text-4xl md:text-5xl text-[#51433c]", SITE_TITLE_FONT_CLASS)}>{SITE_NAME_JP}</h1>
         </header>
 
+        <FreeCourseSection />
+
         <div className="space-y-8 text-left">
           {SHORTCUT_SECTIONS.map((section) => {
             const shortcuts = APP_SHORTCUTS.filter(
@@ -328,6 +333,111 @@ const AppTile = ({ title, subtitle, icon: Icon, bubbleClass, href, isExternal, b
     <Link href={href} className={wrapperClass}>
       {content}
     </Link>
+  );
+};
+
+const lessonThumbnail = (lesson: Lesson) =>
+  lesson.youtubeId ? `https://i.ytimg.com/vi/${lesson.youtubeId}/mqdefault.jpg` : null;
+
+const LessonThumb = ({ lesson, large }: { lesson: Lesson; large?: boolean }) => {
+  const src = lessonThumbnail(lesson);
+  return (
+    <div className="relative aspect-video overflow-hidden rounded-xl bg-[#f6efe8]">
+      {src && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt=""
+          loading={large ? "eager" : "lazy"}
+          className="h-full w-full object-cover transition group-hover:scale-[1.03]"
+        />
+      )}
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span
+          className={cn(
+            "flex items-center justify-center rounded-full bg-white/90 text-[#d5798b] shadow-[0_6px_16px_rgba(81,67,60,0.25)]",
+            large ? "h-14 w-14" : "h-8 w-8"
+          )}
+        >
+          <Play className={cn("translate-x-[1px] fill-current", large ? "h-6 w-6" : "h-3.5 w-3.5")} />
+        </span>
+      </span>
+      <span
+        className={cn(
+          "absolute left-1.5 top-1.5 rounded-full bg-[#51433c]/85 font-bold text-white",
+          large ? "px-3 py-1 text-xs" : "px-2 py-0.5 text-[10px]"
+        )}
+      >
+        第{lesson.no}回
+      </span>
+    </div>
+  );
+};
+
+// ミシェルのLINEなどから来た人が、最初に見る無料動画（第1回）をすぐ見つけられるようにする欄
+const FreeCourseSection = () => {
+  const [first, ...rest] = LESSONS;
+  if (!first) return null;
+
+  return (
+    <section className="space-y-3 text-left">
+      <div className="flex items-center gap-3">
+        <h2 className="shrink-0 text-sm font-semibold tracking-[0.15em] text-[#8b7a71]">はじめての方へ</h2>
+        <span className="h-px flex-1 bg-[#f0e4d8]" aria-hidden="true" />
+      </div>
+
+      <div className="rounded-3xl border border-[#f6d5dc] bg-gradient-to-br from-[#fff5f7] via-white to-[#fff7ee] p-3 shadow-[0_12px_28px_rgba(213,121,139,0.12)] sm:p-5">
+        <Link
+          href={`/learn/${first.slug}`}
+          className="group grid gap-3 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d8c4] sm:grid-cols-2 sm:items-center sm:gap-5"
+        >
+          <LessonThumb lesson={first} large />
+          <div className="space-y-2 px-1 pb-1 sm:px-0">
+            <p className="inline-block rounded-full bg-[#d5798b] px-3 py-1 text-[11px] font-bold text-white">
+              まずはここから・無料の動画
+            </p>
+            <p className="text-lg font-bold leading-snug text-[#51433c] sm:text-xl">
+              第{first.no}回　{first.title}
+            </p>
+            <p className="text-xs leading-relaxed text-[#8b7a71] sm:text-sm">{first.lead}</p>
+            <span className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#d5798b] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(213,121,139,0.3)] transition group-hover:bg-[#c96a7d] sm:w-auto">
+              <Play className="h-4 w-4 fill-current" />
+              第{first.no}回を見る（約{first.minutes}分）
+            </span>
+          </div>
+        </Link>
+
+        {rest.length > 0 && (
+          <div className="mt-4 border-t border-[#f6e3dc] pt-4">
+            <div className="flex items-center justify-between gap-3 px-1">
+              <p className="text-xs font-semibold text-[#8b7a71]">
+                {COURSE_TITLE}（全{LESSONS.length}回・無料）
+              </p>
+              <Link
+                href="/learn"
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#b06a3b] hover:underline"
+              >
+                一覧 <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-2.5 sm:gap-4">
+              {rest.map((lesson) => (
+                <Link
+                  key={lesson.slug}
+                  href={`/learn/${lesson.slug}`}
+                  className="group block space-y-1.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d8c4]"
+                >
+                  <LessonThumb lesson={lesson} />
+                  <p className="line-clamp-2 text-[11px] font-medium leading-snug text-[#513c32] group-hover:text-[#b06a3b] sm:text-xs">
+                    {lesson.title}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 
