@@ -36,7 +36,7 @@ const buildReminderEmailHtml = (displayName: string | null) => {
           <a href="https://namisapo.app/diary" class="cta">日記を書く</a>
         </div>
         <div class="footer">
-          <p>一般社団法人NAMIDAサポート協会</p>
+          <p>NAMIDAサポート協会</p>
           <p style="font-size: 11px; color: #b8a89a; margin-top: 8px;">
             このメールが不要な場合は、マイページの設定から配信を停止できます。
           </p>

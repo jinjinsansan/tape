@@ -1040,63 +1040,8 @@ export function DiaryDashboard({ initialEntries = [] }: DiaryDashboardProps) {
                   >
                     <option value="private">非公開（自分のみ）</option>
                     <option value="followers">公開（カウンセラー共有）</option>
-                    <option value="public">みんなの日記に公開</option>
                   </select>
                 </label>
-              </div>
-
-              <div className="rounded-2xl border border-tape-beige bg-white/70 p-4 text-xs text-tape-brown">
-                <p className="font-semibold text-tape-light-brown">コメント公開設定</p>
-                <div className="mt-3 space-y-2 text-sm">
-                  <label className="flex items-center justify-between gap-3">
-                    <span>ミシェルAIのコメントを公開</span>
-                    <input
-                      type="checkbox"
-                      className="h-4 w-4 rounded border-tape-beige"
-                      checked={form.shareAiComment}
-                      disabled={form.visibility !== "public"}
-                      onChange={(event) =>
-                        setForm((prev) => ({ ...prev, shareAiComment: event.target.checked }))
-                      }
-                    />
-                  </label>
-                  <label className="flex items-center justify-between gap-3">
-                    <span>カウンセラーのコメントを公開</span>
-                    <input
-                      type="checkbox"
-                      className="h-4 w-4 rounded border-tape-beige"
-                      checked={form.shareCounselorComment}
-                      disabled={form.visibility !== "public"}
-                      onChange={(event) =>
-                        setForm((prev) => ({ ...prev, shareCounselorComment: event.target.checked }))
-                      }
-                    />
-                  </label>
-                </div>
-                {form.visibility !== "public" && (
-                  <p className="mt-2 text-[11px] text-tape-light-brown">
-                    「みんなの日記」に公開したときのみ有効になります。
-                  </p>
-                )}
-              </div>
-
-              <div className="rounded-2xl border border-tape-beige bg-white/70 p-4 text-xs text-tape-brown">
-                <p className="font-semibold text-tape-light-brown">SNSシェア設定</p>
-                <div className="mt-3 flex items-center justify-between text-sm">
-                  <span>日記カードにシェアボタンを表示</span>
-                  <input
-                    type="checkbox"
-                    className="h-4 w-4 rounded border-tape-beige"
-                    checked={form.shareToFeed}
-                    disabled={form.visibility !== "public"}
-                    onChange={(event) =>
-                      setForm((prev) => ({ ...prev, shareToFeed: event.target.checked }))
-                    }
-                  />
-                </div>
-                <p className="mt-2 text-[11px] text-tape-light-brown">
-                  こちらをオンにすると、公開された日記をSNSでシェアできるようになります。
-                </p>
               </div>
 
               {saveError && <p className="text-xs text-tape-pink">{saveError}</p>}
@@ -1118,7 +1063,7 @@ export function DiaryDashboard({ initialEntries = [] }: DiaryDashboardProps) {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="rounded-full bg-tape-beige p-1 text-xs font-semibold text-tape-light-brown">
-            {["mine", "public"].map((tab) => (
+            {["mine"].map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -1183,7 +1128,7 @@ export function DiaryDashboard({ initialEntries = [] }: DiaryDashboardProps) {
                       )}
                     >
                       {entry.visibility === "public"
-                        ? "みんなの日記"
+                        ? "掲示板終了（自分のみ）"
                         : entry.visibility === "followers"
                         ? "公開（カウンセラー共有）"
                         : "非公開（下書き）"}
@@ -1226,75 +1171,7 @@ export function DiaryDashboard({ initialEntries = [] }: DiaryDashboardProps) {
                     </div>
                   )}
 
-                  <div className="mt-4 rounded-2xl border border-tape-beige bg-white/60 p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-tape-light-brown">
-                      <span>コメント公開設定</span>
-                      <span className="text-[11px]">
-                        {entry.visibility === "public" ? "みんなの日記に公開中" : "まだ非公開"}
-                      </span>
-                    </div>
-                    <div className="mt-3 space-y-3 text-sm text-tape-brown">
-                      <label className="flex items-center justify-between gap-3">
-                        <span>ミシェルAIのコメントを公開</span>
-                        <input
-                          type="checkbox"
-                          className="h-4 w-4 rounded border-tape-beige"
-                          checked={entry.is_ai_comment_public}
-                          disabled={entry.visibility !== "public" || commentVisibilitySavingId === entry.id}
-                          onChange={(event) =>
-                            handlePublishingPreferenceChange(entry.id, {
-                              is_ai_comment_public: event.target.checked
-                            })
-                          }
-                        />
-                      </label>
-                      <label className="flex items-center justify-between gap-3">
-                        <span>カウンセラーのコメントを公開</span>
-                        <input
-                          type="checkbox"
-                          className="h-4 w-4 rounded border-tape-beige"
-                          checked={entry.is_counselor_comment_public}
-                          disabled={entry.visibility !== "public" || commentVisibilitySavingId === entry.id}
-                          onChange={(event) =>
-                            handlePublishingPreferenceChange(entry.id, {
-                              is_counselor_comment_public: event.target.checked
-                            })
-                          }
-                        />
-                      </label>
-                      <label className="flex items-center justify-between gap-3">
-                        <span>SNSシェアを許可</span>
-                        <input
-                          type="checkbox"
-                          className="h-4 w-4 rounded border-tape-beige"
-                          checked={entry.is_shareable}
-                          disabled={entry.visibility !== "public" || commentVisibilitySavingId === entry.id}
-                          onChange={(event) =>
-                            handlePublishingPreferenceChange(entry.id, {
-                              is_shareable: event.target.checked
-                            })
-                          }
-                        />
-                      </label>
-                    </div>
-                    {entry.visibility !== "public" && (
-                      <p className="mt-2 text-[11px] text-tape-light-brown">
-                        「みんなに公開」にすると設定できます。
-                      </p>
-                    )}
-                    {commentVisibilitySavingId === entry.id && (
-                      <p className="mt-2 text-[11px] text-tape-light-brown">更新中...</p>
-                    )}
-                  </div>
-
                   <div className="mt-6 flex flex-wrap gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleVisibilityChange(entry.id, "public")}
-                    >
-                      みんなに公開
-                    </Button>
                     <Button
                       variant="outline"
                       size="sm"

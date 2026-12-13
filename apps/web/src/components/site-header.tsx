@@ -28,7 +28,6 @@ const navItems = [
   { href: "/michelle-lp", label: "ミシェル（LINE無料相談）", icon: Bot },
   { href: "/courses", label: "動画コース", icon: PlayCircle },
   { href: "/counselor", label: "カウンセリング", icon: CalendarHeart },
-  { href: "/feed", label: "みんなの日記", icon: Users },
   { href: "/mypage", label: "マイページ", icon: UserCircle }
 ];
 

@@ -118,14 +118,6 @@ const APP_SHORTCUTS: AppShortcut[] = [
     category: "primary"
   },
   {
-    title: "みんなの日記",
-    subtitle: "公開日記を読む",
-    href: "/feed",
-    icon: Users,
-    bubbleClass: "bg-[#f3eee7] text-[#946c4c]",
-    category: "primary"
-  },
-  {
     title: "過去の配信",
     subtitle: "勉強会の録画を見る",
     href: "/live",

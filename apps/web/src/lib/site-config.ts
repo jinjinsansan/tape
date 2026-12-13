@@ -6,7 +6,7 @@ export const LINE_NAME = "ミシェルのLINE相談室";
 export const LINE_URL = "https://line.me/R/ti/p/%40231bgxmq";
 
 /** 運営者（特定商取引法に基づく表示・利用規約で使用） */
-export const OPERATOR_NAME = "一般社団法人NAMIDAサポート協会";
+export const OPERATOR_NAME = "NAMIDAサポート協会";
 export const OPERATOR_ADDRESS = "東京都港区南青山1丁目20番12号";
 export const OPERATOR_EMAIL = "lselfloveself@gmail.com";
 export const DISCLOSE_ON_REQUEST = "請求があれば遅滞なく開示します";

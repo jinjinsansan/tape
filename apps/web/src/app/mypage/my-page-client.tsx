@@ -337,7 +337,7 @@ export function MyPageClient({ initialProfile, badgeMeta }: MyPageClientProps) {
         <p className="text-xs font-semibold tracking-[0.4em] text-tape-light-brown">PROFILE</p>
         <h2 className="text-2xl font-bold text-tape-brown">マイページ</h2>
         <p className="text-sm text-tape-light-brown">
-          ログイン情報や「みんなの日記」で表示されるユーザー名とアイコンを管理できます。
+          ログイン情報や、サイトで表示されるユーザー名とアイコンを管理できます。
         </p>
 
         <div className="mt-6 flex flex-col gap-6 md:flex-row">
@@ -374,9 +374,6 @@ export function MyPageClient({ initialProfile, badgeMeta }: MyPageClientProps) {
               <Button type="button" variant="outline" size="sm" onClick={handleResetAvatar} disabled={submitting}>
                 変更を取り消す
               </Button>
-              <Link href="/feed" className="text-xs text-tape-light-brown underline-offset-4 hover:underline">
-                アイコンの表示例を見る
-              </Link>
             </div>
           </div>
 
@@ -396,7 +393,7 @@ export function MyPageClient({ initialProfile, badgeMeta }: MyPageClientProps) {
                 required
               />
               <p className="text-xs text-tape-light-brown">
-                この名前はサイト全体や「みんなの日記」に表示されます。
+                この名前はサイト全体に表示されます。
               </p>
             </div>
 
@@ -423,7 +420,7 @@ export function MyPageClient({ initialProfile, badgeMeta }: MyPageClientProps) {
         <p className="text-xs font-semibold tracking-[0.4em] text-tape-light-brown">DIARY ICON</p>
         <h2 className="text-2xl font-bold text-tape-brown">アイコン枠線の段階</h2>
         <p className="text-sm text-tape-light-brown">
-          「みんなの日記」に表示されるあなたのアイコン枠は、日記投稿数に応じて少しずつ華やかなカラーへ変化します。
+          あなたのアイコン枠は、日記投稿数に応じて少しずつ華やかなカラーへ変化します。
         </p>
 
         <div className="flex flex-col gap-4 md:flex-row">
@@ -659,7 +656,7 @@ export function MyPageClient({ initialProfile, badgeMeta }: MyPageClientProps) {
         <h3 className="text-base font-semibold text-tape-brown">ご利用にあたって</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>ユーザー名はいつでも変更できますが、公序良俗に反する表現はご遠慮ください。</li>
-          <li>アイコンは「みんなの日記」やコメント欄で表示されます。2MB以下の画像をご利用ください。</li>
+          <li>アイコンはコメント欄などで表示されます。2MB以下の画像をご利用ください。</li>
           <li>変更内容の反映には数秒かかる場合があります。表示が更新されない場合はページの再読み込みをお試しください。</li>
         </ul>
       </section>

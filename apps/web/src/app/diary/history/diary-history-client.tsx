@@ -548,7 +548,7 @@ export function DiaryHistoryClient() {
                     )}
                   >
                     {entry.visibility === "public"
-                      ? "みんなの日記"
+                      ? "掲示板終了（自分のみ）"
                       : entry.visibility === "followers"
                       ? "公開（カウンセラー共有）"
                       : "非公開（下書き）"}
@@ -630,44 +630,8 @@ export function DiaryHistoryClient() {
                         >
                           <option value="private">非公開（下書き）</option>
                           <option value="followers">公開（カウンセラー共有）</option>
-                          <option value="public">みんなの日記</option>
                         </select>
                       </label>
-                    </div>
-
-                    <div className="rounded-2xl border border-tape-beige bg-white/70 p-4 text-xs text-tape-brown">
-                      <p className="font-semibold text-tape-light-brown">コメント公開設定</p>
-                      <div className="mt-3 space-y-2 text-sm">
-                        <label className="flex items-center justify-between gap-3">
-                          <span>ミシェルAIのコメントを公開</span>
-                          <input
-                            type="checkbox"
-                            className="h-4 w-4 rounded border-tape-beige"
-                            checked={editForm.shareAiComment}
-                            disabled={editForm.visibility !== "public"}
-                            onChange={(event) =>
-                              setEditForm((prev) => prev && { ...prev, shareAiComment: event.target.checked })
-                            }
-                          />
-                        </label>
-                        <label className="flex items-center justify-between gap-3">
-                          <span>カウンセラーのコメントを公開</span>
-                          <input
-                            type="checkbox"
-                            className="h-4 w-4 rounded border-tape-beige"
-                            checked={editForm.shareCounselorComment}
-                            disabled={editForm.visibility !== "public"}
-                            onChange={(event) =>
-                              setEditForm((prev) => prev && { ...prev, shareCounselorComment: event.target.checked })
-                            }
-                          />
-                        </label>
-                      </div>
-                      {editForm.visibility !== "public" && (
-                        <p className="mt-2 text-[11px] text-tape-light-brown">
-                          「みんなの日記」に公開したときのみ表示されます。
-                        </p>
-                      )}
                     </div>
 
                     <label className="text-xs font-semibold text-tape-light-brown">

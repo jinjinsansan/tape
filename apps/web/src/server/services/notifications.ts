@@ -109,7 +109,7 @@ export const renderNotificationEmailHtml = (title: string, body: string) => {
       <div class="card">
         <div class="title">${safeTitle}</div>
         <div class="body">${safeBody}</div>
-        <div class="footer">一般社団法人NAMIDAサポート協会</div>
+        <div class="footer">NAMIDAサポート協会</div>
       </div>
     </body>
   </html>`;
