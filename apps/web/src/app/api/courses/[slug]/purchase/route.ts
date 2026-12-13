@@ -1,35 +1,14 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/server/supabase";
 import { getRouteUser } from "@/server/auth";
-import { OrdersController, Environment, LogLevel, Client as PayPalClient } from "@paypal/paypal-server-sdk";
+import { ordersController } from "@/lib/paypal";
 import { createNotification, notifyAdmin } from "@/server/services/notifications";
 
 export const dynamic = "force-dynamic";
 
-const isProduction = process.env.PAYPAL_MODE === "live";
-const clientId = isProduction
-  ? process.env.PAYPAL_CLIENT_ID_LIVE!
-  : process.env.PAYPAL_CLIENT_ID_SANDBOX!;
-const clientSecret = isProduction
-  ? process.env.PAYPAL_CLIENT_SECRET_LIVE!
-  : process.env.PAYPAL_CLIENT_SECRET_SANDBOX!;
-
-const paypalEnvironment = isProduction ? Environment.Production : Environment.Sandbox;
-const paypalClient = new PayPalClient({
-  clientCredentialsAuthCredentials: {
-    oAuthClientId: clientId,
-    oAuthClientSecret: clientSecret
-  },
-  timeout: 0,
-  environment: paypalEnvironment,
-  logging: {
-    logLevel: LogLevel.Info,
-    logRequest: { logBody: true },
-    logResponse: { logBody: true }
-  }
-});
-
-const ordersController = new OrdersController(paypalClient);
+// PayPal のクライアントは、ウォレットのチャージ（本番で動いている）と同じ @/lib/paypal を使う。
+// 以前はここで別の環境変数（PAYPAL_CLIENT_ID_LIVE など）から作り、SDK に無いメソッド
+// （ordersCreate / ordersCapture）を呼んでいたため、購入が動かなかった。
 
 /**
  * Create PayPal order for course purchase
@@ -86,13 +65,12 @@ export async function POST(req: Request, { params }: { params: { slug: string } 
             description: courseData.title
           }
         ]
-      },
-      prefer: "return=minimal"
+      }
     };
 
-    const { result, statusCode } = await ordersController.ordersCreate(collect);
+    const { result } = await ordersController.createOrder(collect as any);
 
-    if (statusCode !== 201 || !result?.id) {
+    if (!result?.id) {
       throw new Error("Failed to create PayPal order");
     }
 
@@ -135,23 +113,56 @@ export async function PATCH(req: Request, { params }: { params: { slug: string }
     }
 
     // Capture PayPal order
+    if (courseData.price === 0) {
+      return NextResponse.json({ error: "This course is free" }, { status: 400 });
+    }
+
+    // 二重の記録を防ぐ（同じ注文・すでに購入済み）
+    const { data: existingPurchase } = await supabase
+      .from("course_purchases")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("course_id", courseData.id)
+      .eq("status", "completed")
+      .maybeSingle();
+
+    if (existingPurchase) {
+      return NextResponse.json({ success: true, message: "Course already purchased" });
+    }
+
     const collect = {
       id: orderId,
-      prefer: "return=minimal"
+      prefer: "return=representation"
     };
 
-    const { result, statusCode } = await ordersController.ordersCapture(collect);
+    const { result } = await ordersController.captureOrder(collect);
 
-    if (statusCode !== 201 || result?.status !== "COMPLETED") {
+    if (result?.status !== "COMPLETED") {
       throw new Error("Failed to capture PayPal order");
     }
 
     // Extract payment amount
     const purchaseUnit = result.purchaseUnits?.[0];
-    const capturedAmount = purchaseUnit?.payments?.captures?.[0]?.amount;
+    const capturedAmount = purchaseUnit?.payments?.captures?.[0]?.amount ?? purchaseUnit?.amount;
 
     if (!capturedAmount) {
+      // 支払いは済んでいるのに金額が読めない。記録できないので、管理者が手で確かめる。
+      console.error("PayPal capture succeeded but amount is missing", { orderId, courseId: courseData.id, userId: user.id });
       throw new Error("Invalid payment amount");
+    }
+
+    // ほかの用途（ウォレットのチャージなど）で作った安い注文で、講座を買えないようにする
+    const paidValue = Number(capturedAmount.value ?? "0");
+    if (capturedAmount.currencyCode !== courseData.currency || !(paidValue >= Number(courseData.price))) {
+      console.error("PayPal captured amount does not match course price", {
+        orderId,
+        courseId: courseData.id,
+        userId: user.id,
+        paid: capturedAmount,
+        price: courseData.price,
+        currency: courseData.currency
+      });
+      return NextResponse.json({ error: "お支払い金額が講座の価格と合いません。お問い合わせください。" }, { status: 400 });
     }
 
     // Record purchase in database

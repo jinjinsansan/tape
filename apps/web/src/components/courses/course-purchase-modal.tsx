@@ -5,10 +5,12 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { X, Loader2, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const isProduction = process.env.NEXT_PUBLIC_PAYPAL_MODE === "live";
-const clientId = isProduction
-  ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID_LIVE!
-  : process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID_SANDBOX!;
+// サーバー側（@/lib/paypal）と同じ PayPal アプリを使う。ウォレットのチャージと同じ環境変数を先に見る。
+const clientId =
+  process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ??
+  (process.env.NEXT_PUBLIC_PAYPAL_MODE === "live"
+    ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID_LIVE!
+    : process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID_SANDBOX!);
 
 type CoursePurchaseModalProps = {
   courseId: string;
