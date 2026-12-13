@@ -17,6 +17,7 @@ import {
   Sparkles,
   UserCircle,
   Users,
+  Youtube,
   ArrowRight,
   Play
 } from "lucide-react";
@@ -146,6 +147,20 @@ const APP_SHORTCUTS: AppShortcut[] = [
   }
 ];
 
+// YouTube のチャンネルへのリンク（動画の一覧は取得しない。ただのリンク）
+const YOUTUBE_CHANNEL_LINKS = [
+  {
+    name: "テープ式心理学チャンネル",
+    description: "勉強会の録画や、テープ式心理学のお話",
+    url: "https://www.youtube.com/@namisapo"
+  },
+  {
+    name: "ミシェルチャンネル",
+    description: "ミシェルの解説動画",
+    url: "https://www.youtube.com/@shinrilogic"
+  }
+];
+
 const SHORTCUT_SECTIONS: { id: ShortcutCategory; title: string }[] = [
   {
     id: "primary",
@@ -208,6 +223,37 @@ export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
             );
           })}
         </div>
+
+        <section className="space-y-3 text-left">
+          <div className="flex items-center gap-3">
+            <h2 className="shrink-0 text-sm font-semibold tracking-[0.15em] text-[#8b7a71]">YouTube</h2>
+            <span className="h-px flex-1 bg-[#f0e4d8]" aria-hidden="true" />
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-4">
+            {YOUTUBE_CHANNEL_LINKS.map((channel) => (
+              <a
+                key={channel.url}
+                href={channel.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-3xl border border-[#f0e4d8] bg-white/95 p-4 shadow-[0_8px_20px_rgba(81,67,60,0.06)] transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d8c4]"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#fff1f0] text-[#f02d2d]">
+                    <Youtube className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold leading-snug text-[#513c32]">{channel.name}</span>
+                    <span className="block text-[11px] leading-snug text-[#8b7a71] sm:text-xs">{channel.description}</span>
+                  </span>
+                </span>
+                <span className="shrink-0 rounded-full border border-[#f6c9c5] px-3 py-1.5 text-xs font-semibold text-[#d93025] transition group-hover:bg-[#fff1f0]">
+                  チャンネルを見る
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
 
         <div className="space-y-6">
           {newsItems && newsItems.length > 0 && (
