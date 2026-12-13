@@ -5,6 +5,7 @@ import type { User } from "@supabase/supabase-js";
 import { AuthGate } from "@/components/auth-gate";
 import { HomeContent } from "@/components/home-content";
 import { fetchNamisapoNews } from "@/lib/namisapo";
+import { fetchYouTubeChannelFeeds } from "@/lib/youtube-channels";
 import { createSupabaseRouteClient } from "@/lib/supabase/route-client";
 import { getRouteUser, SupabaseAuthUnavailableError } from "@/lib/supabase/auth-helpers";
 
@@ -39,11 +40,11 @@ export default async function Home() {
     redirect("/start");
   }
 
-  const newsItems = await fetchNamisapoNews(4);
+  const [newsItems, youtubeChannels] = await Promise.all([fetchNamisapoNews(4), fetchYouTubeChannelFeeds(4)]);
 
   return (
     <AuthGate initialUser={sessionUser}>
-      <HomeContent newsItems={newsItems} viewerRole={viewerRole} />
+      <HomeContent newsItems={newsItems} viewerRole={viewerRole} youtubeChannels={youtubeChannels} />
     </AuthGate>
   );
 }

@@ -6,8 +6,6 @@ import { useState, type ComponentType, type SVGProps } from "react";
 import { createSupabaseBrowserClient } from "@tape/supabase";
 import {
   BookHeart,
-  Bot,
-  Briefcase,
   CalendarHeart,
   FileText,
   LineChart,
@@ -17,7 +15,6 @@ import {
   Radio,
   Settings,
   Sparkles,
-  TreePine,
   UserCircle,
   Users,
   Youtube
@@ -25,10 +22,11 @@ import {
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_NAME_EN, SITE_NAME_JP, SITE_TITLE_FONT_CLASS } from "@/lib/branding";
 import type { NamisapoNewsItem } from "@/lib/namisapo";
+import type { YouTubeChannelFeed } from "@/lib/youtube-channels";
 import { LINE_URL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-type ShortcutCategory = "primary" | "social" | "admin";
+type ShortcutCategory = "primary" | "admin";
 type PrivilegedRole = "admin" | "counselor";
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
@@ -49,6 +47,7 @@ type AppShortcut = {
 type HomeContentProps = {
   newsItems: NamisapoNewsItem[];
   viewerRole: string | null;
+  youtubeChannels?: YouTubeChannelFeed[];
 };
 
 const APP_SHORTCUTS: AppShortcut[] = [
@@ -78,19 +77,11 @@ const APP_SHORTCUTS: AppShortcut[] = [
     category: "primary"
   },
   {
-    title: "無価値感推移グラフ",
+    title: "無価値感グラフ",
     subtitle: "スコアの変化を見る",
     href: "/diary/worthlessness",
     icon: LineChart,
     bubbleClass: "bg-[#f4f1ff] text-[#7b4ae2]",
-    category: "primary"
-  },
-  {
-    title: "ミシェルに相談",
-    subtitle: "LINEで無料・AIが応答",
-    href: "/michelle-lp",
-    icon: Bot,
-    bubbleClass: "bg-[#eef7f3] text-[#1c8f65]",
     category: "primary"
   },
   {
@@ -99,14 +90,6 @@ const APP_SHORTCUTS: AppShortcut[] = [
     href: "/courses",
     icon: PlayCircle,
     bubbleClass: "bg-[#fff0e7] text-[#b06a3b]",
-    category: "primary"
-  },
-  {
-    title: "ゴールの木",
-    subtitle: "日記で色が変わる木",
-    href: "/mind-tree",
-    icon: TreePine,
-    bubbleClass: "bg-[#f0f9f4] text-[#2d9061]",
     category: "primary"
   },
   {
@@ -134,56 +117,21 @@ const APP_SHORTCUTS: AppShortcut[] = [
     category: "primary"
   },
   {
-    title: "ビジネス向けAI導入",
-    subtitle: "あなた専用AIを構築",
-    href: "/for-business",
-    icon: Briefcase,
-    bubbleClass: "bg-[#f0f5f5] text-[#2a7a7a]",
-    category: "primary"
-  },
-  {
-    title: "ログアウト",
-    subtitle: "セッションを終了",
-    href: "#logout",
-    icon: LogOut,
-    bubbleClass: "bg-[#fff0f0] text-[#c62828]",
-    category: "primary",
-    actionType: "signout"
-  },
-  {
-    title: "YouTube",
-    subtitle: "動画を見る",
-    href: "https://www.youtube.com/@namisapo/streams",
-    icon: Youtube,
-    bubbleClass: "bg-[#fff1f0] text-[#f02d2d]",
-    category: "social",
-    isExternal: true
-  },
-  {
-    title: "X",
-    subtitle: "最新の活動速報",
-    href: "https://x.com/iamthataru",
-    icon: XLogoIcon,
-    bubbleClass: "bg-[#e7f5ff] text-[#1d9bf0]",
-    category: "social",
-    isExternal: true
-  },
-  {
-    title: "ミシェルのLINE相談室",
+    title: "ミシェルのLINE",
     subtitle: "無料相談・お問い合わせ",
     href: LINE_URL,
     icon: MessageCircle,
     bubbleClass: "bg-[#e6faec] text-[#15b159]",
-    category: "social",
+    category: "primary",
     isExternal: true
   },
   {
-    title: "テープ式心理学 note",
-    subtitle: "最新記事を読む",
+    title: "note",
+    subtitle: "テープ式心理学の記事",
     href: "https://note.com/namisapo",
     icon: FileText,
     bubbleClass: "bg-[#f3eefc] text-[#6b3fbf]",
-    category: "social",
+    category: "primary",
     isExternal: true
   },
   {
@@ -201,11 +149,7 @@ const APP_SHORTCUTS: AppShortcut[] = [
 const SHORTCUT_SECTIONS: { id: ShortcutCategory; title: string }[] = [
   {
     id: "primary",
-    title: "Tapeアプリメニュー"
-  },
-  {
-    id: "social",
-    title: "公式アカウント・情報発信"
+    title: "メニュー"
   },
   {
     id: "admin",
@@ -226,12 +170,12 @@ const canAccessShortcut = (shortcut: AppShortcut, role: PrivilegedRole | null) =
   return shortcut.requiresRole.includes(role);
 };
 
-export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
+export function HomeContent({ newsItems, viewerRole, youtubeChannels = [] }: HomeContentProps) {
   const privilegedRole = normalizePrivilegedRole(viewerRole);
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-b from-[#fffaf4] via-[#f9f4ff] to-[#f2fbff]">
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-8 px-4 pb-12 pt-6 text-center md:px-8">
+      <main className="mx-auto w-full max-w-3xl flex-1 space-y-8 px-4 pb-12 pt-6 text-center md:px-8">
         <header className="space-y-4">
           <p className="font-sans text-sm font-medium tracking-[0.4em] text-[#b29f95]">{SITE_NAME_EN}</p>
           <h1 className={cn("text-4xl md:text-5xl text-[#51433c]", SITE_TITLE_FONT_CLASS)}>{SITE_NAME_JP}</h1>
@@ -249,10 +193,11 @@ export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
 
             return (
               <section key={section.id} className="space-y-3">
-                <div className="text-center text-xs font-semibold uppercase tracking-[0.4em] text-[#b29f95] md:text-left">
-                  {section.title}
+                <div className="flex items-center gap-3">
+                  <h2 className="shrink-0 text-sm font-semibold tracking-[0.15em] text-[#8b7a71]">{section.title}</h2>
+                  <span className="h-px flex-1 bg-[#f0e4d8]" aria-hidden="true" />
                 </div>
-                <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
                   {shortcuts.map((shortcut) => (
                     <AppTile key={shortcut.title} {...shortcut} />
                   ))}
@@ -261,6 +206,20 @@ export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
             );
           })}
         </div>
+
+        {youtubeChannels.length > 0 && (
+          <section className="space-y-4 text-left">
+            <div className="flex items-center gap-3">
+              <h2 className="shrink-0 text-sm font-semibold tracking-[0.15em] text-[#8b7a71]">YouTube</h2>
+              <span className="h-px flex-1 bg-[#f0e4d8]" aria-hidden="true" />
+            </div>
+            <div className="space-y-4">
+              {youtubeChannels.map((channel) => (
+                <YouTubeChannelBlock key={channel.key} channel={channel} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="space-y-6">
           {newsItems && newsItems.length > 0 && (
@@ -293,23 +252,9 @@ export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
           </section>
           )}
 
-          <section className="rounded-4xl border border-[#f0e4d8] bg-gradient-to-r from-rose-100/80 via-amber-50 to-sky-100/80 p-6 text-left shadow-[0_22px_45px_rgba(95,59,31,0.08)]">
-            <div className="space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#b06a3b]">過去の配信</p>
-              <h2 className={cn("text-2xl text-[#513c32]", SITE_TITLE_FONT_CLASS)}>テープ式心理学を“実例で”学べる勉強会の録画</h2>
-              <p className="text-sm text-[#8b7a71]">
-                ライブ勉強会は終了しました。これまでの配信は、いつでも無料で見られます。
-              </p>
-              <div>
-                <Link
-                  href="/live"
-                  className="inline-flex items-center justify-center rounded-full bg-[#e53564] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#e53564]/40 transition hover:-translate-y-0.5 hover:bg-[#c92d58]"
-                >
-                  過去の配信を見る
-                </Link>
-              </div>
-            </div>
-          </section>
+        </div>
+        <div className="pt-2">
+          <LogoutButton />
         </div>
       </main>
       <SiteFooter />
@@ -328,20 +273,20 @@ const AppTile = ({ title, subtitle, icon: Icon, bubbleClass, href, isExternal, b
 
   const content = (
     <div className={cn(
-      "relative flex h-full flex-col items-center justify-between rounded-3xl border border-[#f0e4d8] bg-white/95 p-4 text-center shadow-[0_12px_30px_rgba(81,67,60,0.08)] transition-all",
+      "relative flex h-full flex-col items-center gap-2 rounded-2xl border border-[#f0e4d8] bg-white/95 px-2 py-3 text-center shadow-[0_8px_20px_rgba(81,67,60,0.06)] transition-all sm:gap-3 sm:rounded-3xl sm:p-5",
       actionType !== "signout" && "group-hover:-translate-y-1 group-hover:shadow-[0_20px_40px_rgba(81,67,60,0.15)]"
     )}>
       {badge && (
-        <span className="absolute right-3 top-3 rounded-full bg-[#fef3c7] px-2 py-0.5 text-[10px] font-semibold text-[#a05824]">
+        <span className="absolute right-2 top-2 rounded-full bg-[#fef3c7] px-2 py-0.5 text-[10px] font-semibold text-[#a05824]">
           {badge}
         </span>
       )}
-      <div className={cn("flex h-16 w-16 items-center justify-center rounded-2xl text-lg", bubbleClass)}>
-        <Icon className="h-7 w-7" />
+      <div className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16", bubbleClass)}>
+        <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
       </div>
-      <div className="space-y-1">
-        <p className="text-sm font-semibold text-[#513c32]">{title}</p>
-        <p className="text-xs leading-tight text-[#8b7a71]">{subtitleText}</p>
+      <div className="space-y-0.5 sm:space-y-1">
+        <p className="text-[13px] font-semibold leading-snug text-[#513c32] sm:text-sm">{title}</p>
+        <p className="text-[11px] leading-snug text-[#8b7a71] sm:text-xs">{subtitleText}</p>
       </div>
     </div>
   );
@@ -386,6 +331,80 @@ const AppTile = ({ title, subtitle, icon: Icon, bubbleClass, href, isExternal, b
   );
 };
 
+const YouTubeChannelBlock = ({ channel }: { channel: YouTubeChannelFeed }) => (
+  <div className="rounded-3xl border border-[#f0e4d8] bg-white/95 p-4 shadow-[0_8px_20px_rgba(81,67,60,0.06)] sm:p-5">
+    <div className="flex items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#fff1f0] text-[#f02d2d]">
+          <Youtube className="h-5 w-5" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold leading-snug text-[#513c32]">{channel.name}</p>
+          <p className="text-[11px] leading-snug text-[#8b7a71] sm:text-xs">{channel.description}</p>
+        </div>
+      </div>
+      <a
+        href={channel.channelUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="shrink-0 rounded-full border border-[#f6c9c5] px-3 py-1.5 text-xs font-semibold text-[#d93025] transition hover:bg-[#fff1f0]"
+      >
+        チャンネルを見る
+      </a>
+    </div>
+    {channel.videos.length > 0 && (
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {channel.videos.map((video) => (
+          <a key={video.id} href={video.url} target="_blank" rel="noreferrer" className="group block space-y-1.5">
+            <div className="aspect-video overflow-hidden rounded-xl bg-[#f6efe8]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={video.thumbnailUrl}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover transition group-hover:scale-[1.03]"
+              />
+            </div>
+            <p className="line-clamp-2 text-xs font-medium leading-snug text-[#513c32] group-hover:text-[#b06a3b]">
+              {video.title}
+            </p>
+            {video.publishedAt && <p className="text-[10px] text-[#a8988f]">{formatDate(video.publishedAt)}</p>}
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+);
+
+const LogoutButton = () => {
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+
+  const handleSignOut = async () => {
+    if (pending) return;
+    setPending(true);
+    try {
+      const supabase = createSupabaseBrowserClient();
+      await supabase.auth.signOut();
+      router.refresh();
+    } finally {
+      setPending(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleSignOut}
+      disabled={pending}
+      className="inline-flex items-center gap-2 rounded-full border border-[#f0e4d8] bg-white/80 px-5 py-2 text-xs font-medium text-[#8b7a71] transition hover:text-[#c62828] disabled:opacity-60"
+    >
+      <LogOut className="h-3.5 w-3.5" />
+      {pending ? "ログアウト中..." : "ログアウト"}
+    </button>
+  );
+};
+
 const formatDate = (isoDate?: string) => {
   if (!isoDate) return "";
   const date = new Date(isoDate);
@@ -394,11 +413,3 @@ const formatDate = (isoDate?: string) => {
   }
   return new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 };
-
-function XLogoIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M4 4l7.5 7.5L4 20h4l4.5-5 4 5H20l-6.5-7.5L20 4h-4l-4 4.5L8 4H4z" />
-    </svg>
-  );
-}
