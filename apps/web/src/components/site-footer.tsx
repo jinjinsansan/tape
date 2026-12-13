@@ -53,7 +53,7 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="pb-6 text-center text-[11px] text-[#a4938a]">
-        運営：一般社団法人NAMIDAサポート協会　© {new Date().getFullYear()}
+        運営：NAMIDAサポート協会　© {new Date().getFullYear()}
       </p>
     </footer>
   );
