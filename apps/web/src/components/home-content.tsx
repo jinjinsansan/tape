@@ -6,7 +6,6 @@ import { useState, type ComponentType, type SVGProps } from "react";
 import { createSupabaseBrowserClient } from "@tape/supabase";
 import {
   BookHeart,
-  Bot,
   Briefcase,
   CalendarHeart,
   FileText,
@@ -17,7 +16,6 @@ import {
   Radio,
   Settings,
   Sparkles,
-  TreePine,
   UserCircle,
   Users,
   Youtube
@@ -78,19 +76,11 @@ const APP_SHORTCUTS: AppShortcut[] = [
     category: "primary"
   },
   {
-    title: "無価値感推移グラフ",
+    title: "無価値感グラフ",
     subtitle: "スコアの変化を見る",
     href: "/diary/worthlessness",
     icon: LineChart,
     bubbleClass: "bg-[#f4f1ff] text-[#7b4ae2]",
-    category: "primary"
-  },
-  {
-    title: "ミシェルに相談",
-    subtitle: "LINEで無料・AIが応答",
-    href: "/michelle-lp",
-    icon: Bot,
-    bubbleClass: "bg-[#eef7f3] text-[#1c8f65]",
     category: "primary"
   },
   {
@@ -99,14 +89,6 @@ const APP_SHORTCUTS: AppShortcut[] = [
     href: "/courses",
     icon: PlayCircle,
     bubbleClass: "bg-[#fff0e7] text-[#b06a3b]",
-    category: "primary"
-  },
-  {
-    title: "ゴールの木",
-    subtitle: "日記で色が変わる木",
-    href: "/mind-tree",
-    icon: TreePine,
-    bubbleClass: "bg-[#f0f9f4] text-[#2d9061]",
     category: "primary"
   },
   {
@@ -134,7 +116,7 @@ const APP_SHORTCUTS: AppShortcut[] = [
     category: "primary"
   },
   {
-    title: "ビジネス向けAI導入",
+    title: "ビジネス向けAI",
     subtitle: "あなた専用AIを構築",
     href: "/for-business",
     icon: Briefcase,
@@ -160,16 +142,7 @@ const APP_SHORTCUTS: AppShortcut[] = [
     isExternal: true
   },
   {
-    title: "X",
-    subtitle: "最新の活動速報",
-    href: "https://x.com/iamthataru",
-    icon: XLogoIcon,
-    bubbleClass: "bg-[#e7f5ff] text-[#1d9bf0]",
-    category: "social",
-    isExternal: true
-  },
-  {
-    title: "ミシェルのLINE相談室",
+    title: "ミシェルのLINE",
     subtitle: "無料相談・お問い合わせ",
     href: LINE_URL,
     icon: MessageCircle,
@@ -178,8 +151,8 @@ const APP_SHORTCUTS: AppShortcut[] = [
     isExternal: true
   },
   {
-    title: "テープ式心理学 note",
-    subtitle: "最新記事を読む",
+    title: "note",
+    subtitle: "テープ式心理学の記事",
     href: "https://note.com/namisapo",
     icon: FileText,
     bubbleClass: "bg-[#f3eefc] text-[#6b3fbf]",
@@ -201,11 +174,11 @@ const APP_SHORTCUTS: AppShortcut[] = [
 const SHORTCUT_SECTIONS: { id: ShortcutCategory; title: string }[] = [
   {
     id: "primary",
-    title: "Tapeアプリメニュー"
+    title: "メニュー"
   },
   {
     id: "social",
-    title: "公式アカウント・情報発信"
+    title: "公式アカウント"
   },
   {
     id: "admin",
@@ -231,7 +204,7 @@ export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-b from-[#fffaf4] via-[#f9f4ff] to-[#f2fbff]">
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-8 px-4 pb-12 pt-6 text-center md:px-8">
+      <main className="mx-auto w-full max-w-3xl flex-1 space-y-8 px-4 pb-12 pt-6 text-center md:px-8">
         <header className="space-y-4">
           <p className="font-sans text-sm font-medium tracking-[0.4em] text-[#b29f95]">{SITE_NAME_EN}</p>
           <h1 className={cn("text-4xl md:text-5xl text-[#51433c]", SITE_TITLE_FONT_CLASS)}>{SITE_NAME_JP}</h1>
@@ -249,10 +222,11 @@ export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
 
             return (
               <section key={section.id} className="space-y-3">
-                <div className="text-center text-xs font-semibold uppercase tracking-[0.4em] text-[#b29f95] md:text-left">
-                  {section.title}
+                <div className="flex items-center gap-3">
+                  <h2 className="shrink-0 text-sm font-semibold tracking-[0.15em] text-[#8b7a71]">{section.title}</h2>
+                  <span className="h-px flex-1 bg-[#f0e4d8]" aria-hidden="true" />
                 </div>
-                <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
                   {shortcuts.map((shortcut) => (
                     <AppTile key={shortcut.title} {...shortcut} />
                   ))}
@@ -328,20 +302,20 @@ const AppTile = ({ title, subtitle, icon: Icon, bubbleClass, href, isExternal, b
 
   const content = (
     <div className={cn(
-      "relative flex h-full flex-col items-center justify-between rounded-3xl border border-[#f0e4d8] bg-white/95 p-4 text-center shadow-[0_12px_30px_rgba(81,67,60,0.08)] transition-all",
+      "relative flex h-full flex-col items-center gap-2 rounded-2xl border border-[#f0e4d8] bg-white/95 px-2 py-3 text-center shadow-[0_8px_20px_rgba(81,67,60,0.06)] transition-all sm:gap-3 sm:rounded-3xl sm:p-5",
       actionType !== "signout" && "group-hover:-translate-y-1 group-hover:shadow-[0_20px_40px_rgba(81,67,60,0.15)]"
     )}>
       {badge && (
-        <span className="absolute right-3 top-3 rounded-full bg-[#fef3c7] px-2 py-0.5 text-[10px] font-semibold text-[#a05824]">
+        <span className="absolute right-2 top-2 rounded-full bg-[#fef3c7] px-2 py-0.5 text-[10px] font-semibold text-[#a05824]">
           {badge}
         </span>
       )}
-      <div className={cn("flex h-16 w-16 items-center justify-center rounded-2xl text-lg", bubbleClass)}>
-        <Icon className="h-7 w-7" />
+      <div className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16", bubbleClass)}>
+        <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
       </div>
-      <div className="space-y-1">
-        <p className="text-sm font-semibold text-[#513c32]">{title}</p>
-        <p className="text-xs leading-tight text-[#8b7a71]">{subtitleText}</p>
+      <div className="space-y-0.5 sm:space-y-1">
+        <p className="text-[13px] font-semibold leading-snug text-[#513c32] sm:text-sm">{title}</p>
+        <p className="text-[11px] leading-snug text-[#8b7a71] sm:text-xs">{subtitleText}</p>
       </div>
     </div>
   );
@@ -394,11 +368,3 @@ const formatDate = (isoDate?: string) => {
   }
   return new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 };
-
-function XLogoIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M4 4l7.5 7.5L4 20h4l4.5-5 4 5H20l-6.5-7.5L20 4h-4l-4 4.5L8 4H4z" />
-    </svg>
-  );
-}
