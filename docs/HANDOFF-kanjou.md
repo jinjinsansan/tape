@@ -60,7 +60,7 @@
 3. **入会後 8 日目のメール**: ウォレット・ポイント・紹介の案内が残っている（`apps/web/src/server/services/onboarding-emails.ts`）。有料講座ブランチも同じ箇所を触っているので、ぶつからない順番で直す。
 4. **管理者の 3 人目**: 管理者は 3 人（仁さん、あさみ、表示名がメールアドレスの 1 人）。3 人目に心当たりがあるか、仁さんの答え待ち。
 5. **予約の PayPal 支払いの実地確認**: まだ誰も本番で通していない。入口は `/counselor/jin`。金額は本物（単発 11,000 円、1ヶ月コース 44,000 円）。空き枠は全員 0 件。
-6. **講座の一括購入が動かない可能性**: `apps/web/src/app/api/courses/[slug]/purchase/route.ts` が、入っている PayPal の部品（`@paypal/paypal-server-sdk` 2.1.0）にない呼び出し名を使っている。購入は 0 件。未修正・未報告のままではなく、監督には伝えてある。
+6. **講座の一括購入が動かない可能性**: `apps/web/src/app/api/courses/[slug]/purchase/route.ts` が、入っている PayPal の部品（`@paypal/paypal-server-sdk` 2.1.0）にない呼び出し名を使っている。購入は 0 件。未修正。監督には伝えてある。
 7. **細かい残り**: `constants/points.ts`、読むだけの `/api/wallet/balance`・`/api/points/info`・`/api/mypage/points/summary`、管理画面のウォレット・ポイントの道具はそのまま。`my-page-client.tsx` に X 連携の使われていない処理が残っている。
 
 取りやめたもの: お客さんに送る金額固定の PayPal 支払いリンク（仁さん「今は要らない」）。何も作っていない。
