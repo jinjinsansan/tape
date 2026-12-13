@@ -116,7 +116,7 @@ export function CoursesListClient() {
         >
           <span>
             <span className="inline-flex items-center rounded-full bg-tape-brown px-3 py-1 text-xs font-bold text-white">無料・登録なし</span>
-            <span className="mt-2 block text-lg font-bold text-tape-brown">テープ式心理学 はじめての講座（読む講座・全7回）</span>
+            <span className="mt-2 block text-lg font-bold text-tape-brown">テープ式心理学 はじめての講座（読む講座・全8回）</span>
             <span className="mt-1 block text-sm text-tape-light-brown">心の仕組みと、今日からできる3つのワークを学べます。</span>
           </span>
           <ArrowRight className="h-5 w-5 shrink-0 text-tape-orange" />

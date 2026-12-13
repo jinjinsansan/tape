@@ -47,7 +47,7 @@ export default async function CourseLearnPage({ params }: PageProps) {
       hasAccess = Boolean(purchaseData);
     }
 
-    if (!hasAccess && getInstallmentCourseConfig(courseData.slug)) {
+    if (!hasAccess && getInstallmentCourseConfig(slug)) {
       const { data: unlockedRows } = await supabase
         .from("learning_lesson_unlocks")
         .select("lesson_id")

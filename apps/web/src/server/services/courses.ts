@@ -281,16 +281,19 @@ const buildCourseViewModel = (
               }
             : null;
 
+          // 有料コースで、まだ見られない回は、動画のリンクと文字起こしを渡さない（購入前に見えてしまわないように）
+          const canWatch = course.price === 0 || (state.isUnlocked && options.viewer.authenticated);
+
           return {
             id: lesson.id,
             slug: lesson.slug,
             title: lesson.title,
             summary: lesson.summary,
-            videoUrl: lesson.video_url,
+            videoUrl: canWatch ? lesson.video_url : null,
             videoDurationSeconds: lesson.video_duration_seconds,
             requiresQuiz: lesson.requires_quiz,
-            transcript: lesson.transcript,
-            resources: lesson.resources ?? [],
+            transcript: canWatch ? lesson.transcript : null,
+            resources: canWatch ? lesson.resources ?? [] : [],
             orderIndex: lesson.order_index,
             status: state.status,
             isUnlocked: state.isUnlocked && options.viewer.authenticated,

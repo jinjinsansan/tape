@@ -241,6 +241,18 @@ function BlockView({ block }: { block: Block }) {
           </ul>
         </div>
       );
+    case "cta":
+      return (
+        <div>
+          <Link
+            href={block.href}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#d5798b] px-6 py-4 text-base font-bold text-white shadow-[0_12px_30px_rgba(213,121,139,0.35)]"
+          >
+            {block.label} <ArrowRight className="h-5 w-5" />
+          </Link>
+          {block.note && <p className="mt-3 text-center text-xs leading-relaxed text-[#8b7a71]">{block.note}</p>}
+        </div>
+      );
     case "quote":
       return (
         <blockquote className="rounded-2xl border-l-4 border-[#e9c9a8] bg-white px-4 py-3 font-serif text-[15px] leading-loose text-[#51433c]">

@@ -152,7 +152,7 @@ export function StartContent() {
               <div className="flex-1">
                 <p className="text-[11px] font-bold text-[#b06a3b]">無料</p>
                 <h3 className="text-base font-bold text-[#51433c]">無料の講座で学ぶ</h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#8b7a71]">心の仕組みと3つのワーク。全7回・登録なしで読めます。</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#8b7a71]">心の仕組みと3つのワーク。全8回・登録なしで読めます。</p>
               </div>
               <ArrowRight className="h-5 w-5 shrink-0 text-[#c9b6a8]" />
             </Link>
