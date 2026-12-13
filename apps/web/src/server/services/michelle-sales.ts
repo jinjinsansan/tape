@@ -23,7 +23,7 @@ const PROMO_PREFIX = "\n\n";
 export const PSYCHOLOGY_PROMO_COPY = [
   PROMO_SEPARATOR,
   "🎥 動画コース: テープ式心理カウンセラー育成講座",
-  "ガムテープ（思い込み）の見つけ方から解放ワークまでを体系的に学べる59,800円の本格プログラムです。動画とワークシートで『寄り添うだけで終わらない』問いかけ力を鍛えられます。",
+  "ガムテープ（思い込み）の見つけ方から解放ワークまでを体系的に学べる29,800円の本格プログラムです。動画とワークシートで『寄り添うだけで終わらない』問いかけ力を鍛えられます。",
   "https://tape.app/courses/counselor-training",
   PROMO_SEPARATOR
 ].join("\n");
