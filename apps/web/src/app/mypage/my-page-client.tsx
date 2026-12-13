@@ -585,73 +585,6 @@ export function MyPageClient({ initialProfile, badgeMeta }: MyPageClientProps) {
         </div>
       </section>
 
-      <section className="space-y-3 rounded-3xl border border-tape-beige bg-white p-6 shadow-sm">
-        <p className="text-xs font-semibold tracking-[0.4em] text-tape-light-brown">X (TWITTER) ACCOUNT</p>
-        <h2 className="text-2xl font-bold text-tape-brown">Xアカウント連携</h2>
-        <p className="text-sm text-tape-light-brown">
-          「みんなの日記」をXでシェアしてポイントを獲得するには、Xアカウントの登録が必要です。
-        </p>
-
-        <form onSubmit={handleTwitterSubmit} className="mt-6 space-y-4">
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-tape-light-brown" htmlFor="twitterUsername">
-              Xユーザー名（@なし）
-            </label>
-            <div className="flex items-center gap-2">
-              <span className="text-tape-brown">@</span>
-              <input
-                id="twitterUsername"
-                name="twitterUsername"
-                value={twitterUsername}
-                onChange={(event) => setTwitterUsername(event.target.value)}
-                placeholder="username"
-                className="flex-1 rounded-2xl border border-tape-beige bg-tape-cream/50 px-4 py-3 text-sm text-tape-brown focus:border-tape-pink focus:outline-none focus:ring-1 focus:ring-tape-pink disabled:opacity-50"
-                maxLength={15}
-                pattern="[A-Za-z0-9_]{1,15}"
-                disabled={!canUpdateTwitter}
-                required
-              />
-            </div>
-            <p className="text-xs text-tape-light-brown">
-              英数字とアンダースコアのみ、1〜15文字
-            </p>
-            {!canUpdateTwitter && (
-              <p className="text-xs text-tape-pink">
-                ⚠️ Xアカウントは7日間変更できません。あと{daysUntilTwitterUpdate}日後に変更可能です。
-              </p>
-            )}
-            {twitterUpdatedAt && (
-              <p className="text-xs text-tape-light-brown">
-                最終更新: {new Date(twitterUpdatedAt).toLocaleString("ja-JP")}
-              </p>
-            )}
-          </div>
-
-          {twitterError && <p className="text-sm text-tape-pink">{twitterError}</p>}
-          {twitterMessage && <p className="text-sm text-tape-green">{twitterMessage}</p>}
-
-          <div className="flex justify-end">
-            <Button
-              type="submit"
-              disabled={twitterSubmitting || !canUpdateTwitter}
-              className="bg-tape-pink text-tape-brown hover:bg-tape-pink/90 disabled:opacity-50"
-            >
-              {twitterSubmitting ? "更新中..." : twitterUsername ? "Xアカウントを更新" : "Xアカウントを登録"}
-            </Button>
-          </div>
-        </form>
-
-        <div className="mt-6 rounded-2xl border border-tape-beige bg-tape-cream/30 p-4 text-xs text-tape-light-brown">
-          <h4 className="font-semibold text-tape-brown">重要事項</h4>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Xアカウントを登録すると、シェア時に自動的にハッシュタグ #かんじょうにっき #テープ式心理学 が追加されます</li>
-            <li>不正なポイント獲得を防ぐため、アカウントの変更は<strong>7日間に1度のみ</strong>可能です</li>
-            <li>シェアした投稿は管理者が定期的に確認します</li>
-            <li>実際にXへ投稿せずにポイントを獲得した場合、アカウント停止の対象となります</li>
-          </ul>
-        </div>
-      </section>
-
       <section className="rounded-3xl border border-tape-beige bg-white/70 p-6 text-sm text-tape-light-brown">
         <h3 className="text-base font-semibold text-tape-brown">ご利用にあたって</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5">
@@ -665,7 +598,7 @@ export function MyPageClient({ initialProfile, badgeMeta }: MyPageClientProps) {
         <p className="text-xs font-semibold tracking-[0.4em] text-red-400">ACCOUNT RESET</p>
         <h2 className="text-2xl font-bold text-tape-brown">アカウントを削除する</h2>
         <p className="text-sm text-tape-light-brown">
-          全ての日記、ポイント、X連携などが完全に削除されます。削除後は復元できません。心をリセットしたいと感じたときだけご利用ください。
+          全ての日記などのデータが完全に削除されます。削除後は復元できません。心をリセットしたいと感じたときだけご利用ください。
         </p>
         {deleteAccountError && <p className="text-sm text-tape-pink">{deleteAccountError}</p>}
         <Button

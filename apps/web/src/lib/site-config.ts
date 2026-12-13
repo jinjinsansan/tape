@@ -12,7 +12,7 @@ export const OPERATOR_EMAIL = "lselfloveself@gmail.com";
 export const DISCLOSE_ON_REQUEST = "請求があれば遅滞なく開示します";
 
 /** 規約類の最終更新日 */
-export const LEGAL_UPDATED_AT = "2026年12月12日";
+export const LEGAL_UPDATED_AT = "2026年12月13日";
 
 /** 医療との関係の添え書き */
 export const MEDICAL_NOTE_COURSE =

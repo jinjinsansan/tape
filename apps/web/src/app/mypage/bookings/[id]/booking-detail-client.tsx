@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@supabase/ssr";
 import { ArrowLeft, Clock, Video, MessageSquare } from "lucide-react";
 import { COUNSELOR_PLAN_CONFIGS, CounselorPlanType } from "@/constants/counselor-plans";
+import { BookingPayPalButtons } from "@/components/counselor/booking-paypal-buttons";
 
 type BookingDetail = {
   id: string;
@@ -178,34 +179,10 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
     }
   };
 
-  const handleConfirm = async () => {
-    if (!booking) return;
-
-    if (!confirm("ウォレットから支払いますか？\n予約が確定されます。")) return;
-
-    setProcessing(true);
+  const handlePaid = async () => {
     setError(null);
-    setSuccess(null);
-
-    try {
-      const res = await fetch(`/api/counselors/${booking.counselor.slug}/bookings/${booking.id}/confirm`, {
-        method: "POST",
-      });
-
-      if (!res.ok) {
-        const payload = await res.json().catch(() => ({}));
-        throw new Error(payload?.error ?? "決済に失敗しました");
-      }
-
-      setSuccess("決済が完了し、予約が確定しました！");
-      // Reload booking to update status
-      await loadBooking();
-    } catch (err) {
-      console.error(err);
-      setError(err instanceof Error ? err.message : "決済に失敗しました");
-    } finally {
-      setProcessing(false);
-    }
+    setSuccess("お支払いが完了し、予約が確定しました！");
+    await loadBooking();
   };
 
   const handleCancel = async () => {
@@ -327,14 +304,19 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
         )}
 
         {booking.status === "pending" && booking.payment_status === "unpaid" && (
-          <div className="mt-6 flex flex-col sm:flex-row gap-3">
-            <button
-              onClick={handleConfirm}
-              disabled={processing}
-              className="flex-1 rounded-full bg-tape-orange text-white px-6 py-3 font-bold hover:bg-tape-orange/90 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {processing ? "処理中..." : "ウォレットで支払う"}
-            </button>
+          <div className="mt-6 space-y-3">
+            <div className="rounded-2xl border border-tape-beige bg-white/80 p-4">
+              <p className="mb-3 text-sm font-semibold text-tape-brown">PayPal でお支払い（予約が確定します）</p>
+              <BookingPayPalButtons
+                slug={booking.counselor.slug}
+                bookingId={booking.id}
+                onPaid={handlePaid}
+                onError={(message) => {
+                  setSuccess(null);
+                  setError(message);
+                }}
+              />
+            </div>
             <button
               onClick={handleCancel}
               disabled={processing}

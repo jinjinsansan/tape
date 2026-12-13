@@ -13,6 +13,7 @@ import {
 } from "@/constants/counselor-plans";
 import { normalizeYouTubeEmbedUrl } from "@/lib/youtube";
 import { extractCounselorSocialLinks } from "@/lib/counselor-metadata";
+import { BookingPayPalButtons } from "@/components/counselor/booking-paypal-buttons";
 
 const REVIEW_PAGE_SIZE = 5;
 
@@ -178,7 +179,7 @@ export function CounselorPage({ slug }: { slug: string }) {
     [counselor?.intro_video_url]
   );
 
-  const handleBookingAction = async (payNow: boolean) => {
+  const handleBookingAction = async () => {
     if (pendingAction) {
       return;
     }
@@ -199,7 +200,7 @@ export function CounselorPage({ slug }: { slug: string }) {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ planType: selectedPlan, notes: null, payNow })
+        body: JSON.stringify({ planType: selectedPlan, notes: null })
       });
       if (!res.ok) {
         const payload = await res.json().catch(() => ({}));
@@ -208,11 +209,7 @@ export function CounselorPage({ slug }: { slug: string }) {
       const data = await res.json();
       setBooking(data.booking);
       setChatId(data.chatId);
-      setSuccess(
-        payNow
-          ? "ウォレット決済が完了しました。カウンセラーと日程をご調整ください。"
-          : "初回チャットルームを作成しました。チャットやSNSで日程をご相談ください。"
-      );
+      setSuccess("初回チャットルームを作成しました。チャットやSNSで日程をご相談ください。");
     } catch (err) {
       console.error(err);
       setError(err instanceof Error ? err.message : "予約に失敗しました");
@@ -221,25 +218,10 @@ export function CounselorPage({ slug }: { slug: string }) {
     }
   };
 
-  const handleConfirm = async () => {
-    if (!booking) return;
-    setPendingAction(true);
+  const handlePaid = () => {
     setError(null);
-    setSuccess(null);
-    try {
-      const res = await fetch(`/api/counselors/${slug}/bookings/${booking.id}/confirm`, { method: "POST" });
-      if (!res.ok) {
-        const payload = await res.json().catch(() => ({}));
-        throw new Error(payload?.error ?? "決済に失敗しました");
-      }
-      setSuccess("決済が完了し、予約が確定しました。");
-      loadProfile();
-    } catch (err) {
-      console.error(err);
-      setError(err instanceof Error ? err.message : "決済に失敗しました");
-    } finally {
-      setPendingAction(false);
-    }
+    setSuccess("お支払いが完了し、予約が確定しました。");
+    loadProfile();
   };
 
   const loadChatMessages = useCallback(async () => {
@@ -470,7 +452,7 @@ export function CounselorPage({ slug }: { slug: string }) {
                   </li>
                   <li className="flex gap-2">
                     <span className="font-bold text-tape-orange">③</span>
-                    ウォレット決済でプランを確定すると正式な予約が完了します。
+                    PayPal でお支払いいただくと、正式な予約が完了します。
                   </li>
                 </ol>
 
@@ -530,31 +512,29 @@ export function CounselorPage({ slug }: { slug: string }) {
 
                 <div className="space-y-2">
                   <Button
-                    onClick={() => handleBookingAction(false)}
+                    onClick={() => handleBookingAction()}
                     disabled={!isAuthenticated || pendingAction || !activePlan || (counselor && !counselor.accepting_bookings)}
                     className="w-full bg-tape-brown text-white hover:bg-tape-brown/90 disabled:opacity-50"
                   >
                     チャットで相談を始める
                   </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => handleBookingAction(true)}
-                    disabled={!isAuthenticated || pendingAction || !activePlan || (counselor && !counselor.accepting_bookings)}
-                    className="w-full border-tape-orange text-tape-orange hover:bg-tape-orange/5 disabled:opacity-50"
-                  >
-                    ウォレットで即時決済する
-                  </Button>
                 </div>
 
                 {booking && booking.status === "pending" && booking.payment_status !== "paid" && (
-                  <Button
-                    variant="outline"
-                    onClick={handleConfirm}
-                    disabled={pendingAction}
-                    className="w-full border-tape-brown text-tape-brown hover:bg-tape-beige"
-                  >
-                    ウォレットで支払う
-                  </Button>
+                  <div className="space-y-2 rounded-2xl border border-tape-beige bg-white/80 p-4">
+                    <p className="text-xs font-semibold text-tape-brown">
+                      日程が決まったら、PayPal でお支払いください（予約が確定します）。
+                    </p>
+                    <BookingPayPalButtons
+                      slug={slug}
+                      bookingId={booking.id}
+                      onPaid={handlePaid}
+                      onError={(message) => {
+                        setSuccess(null);
+                        setError(message);
+                      }}
+                    />
+                  </div>
                 )}
 
                 <p className="text-[11px] text-tape-light-brown text-center">
@@ -768,7 +748,7 @@ export function CounselorPage({ slug }: { slug: string }) {
       </Card>
 
       <div className="rounded-3xl border border-tape-beige bg-white/50 p-6 text-xs text-tape-light-brown text-center">
-        <p>※ TapeチャットやSNSで日程を調整した後、ウォレット決済で確定となります。</p>
+        <p>※ TapeチャットやSNSで日程を調整した後、PayPal でのお支払いで確定となります。</p>
         <p className="mt-1">※ 確定後24時間以内のキャンセルは50%のキャンセル料が発生します。</p>
         <p className="mt-1">※ カウンセラー都合でキャンセルになった場合は自動的に全額返金されます。</p>
         <p className="mt-2">

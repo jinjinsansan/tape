@@ -11,8 +11,6 @@ import {
 } from "@/server/services/diary";
 import { markResultPostedForDate } from "@/server/services/self-esteem-test";
 import { scheduleDiaryAiCommentJob } from "@/server/services/diary-ai-comments";
-import { awardPoints } from "@/server/services/points";
-import { recordReferralDiaryDay } from "@/server/services/referrals";
 import { updateMindTree } from "@/server/services/mind-tree";
 import { entrySchema, scopeSchema } from "./_schemas";
 
@@ -134,12 +132,6 @@ export async function POST(request: Request) {
 
     if (entry) {
       try {
-        await awardPoints({ userId: user!.id, action: "diary_post", referenceId: entry.id });
-      } catch (awardError) {
-        console.error("Failed to award diary points", awardError);
-      }
-
-      try {
         await updateMindTree(user!.id, {
           emotion_key: entry.emotion_label,
           emotion_intensity: null,
@@ -148,14 +140,6 @@ export async function POST(request: Request) {
         });
       } catch (mindTreeError) {
         console.error("Failed to update mind tree", mindTreeError);
-      }
-
-      if (entry.journal_date) {
-        try {
-          await recordReferralDiaryDay(user!.id, entry.journal_date);
-        } catch (referralError) {
-          console.error("Failed to record referral day", referralError);
-        }
       }
 
       try {

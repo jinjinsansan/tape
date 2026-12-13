@@ -125,7 +125,7 @@ export const sendBookingCancelledEmail = async (
     <p><strong>カウンセラー:</strong> ${counselorName}</p>
     <p><strong>日時:</strong> ${dateTime}</p>
     <hr>
-    <p>ポイントは返還されました。</p>
+    <p>お支払い済みの場合、返金については運営からご連絡します。</p>
   `;
   await sendEmail({ to, subject, html });
 };
