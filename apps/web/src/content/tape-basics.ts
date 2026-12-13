@@ -103,6 +103,7 @@ export const LESSONS: Lesson[] = [
     title: "感情が生まれる3つのステップ",
     lead: "出来事と感情のあいだには、必ず「意味づけ」があります。",
     minutes: 5,
+    youtubeId: "YKxMYadqi3U",
     sections: [
       {
         heading: "出来事 → 意味づけ → 感情",
@@ -187,6 +188,7 @@ export const LESSONS: Lesson[] = [
     title: "5つのネガティブな感情",
     lead: "「なんとなく苦しい」を、5つの種類に分けて見ていきます。",
     minutes: 5,
+    youtubeId: "zT6mPbpPuWY",
     sections: [
       {
         heading: "ネガティブは、悪いものではない",
@@ -272,6 +274,7 @@ export const LESSONS: Lesson[] = [
     title: "ガムテープ（思い込み）とは",
     lead: "同じことで何度も苦しくなるのは、テープが意味づけを決めているからです。",
     minutes: 5,
+    youtubeId: "c0IKDXUn_TI",
     sections: [
       {
         heading: "ガムテープの正体",
@@ -371,6 +374,7 @@ export const LESSONS: Lesson[] = [
     title: "ワーク① 感情日記",
     lead: "1日2行。自分の心を「見る」練習です。",
     minutes: 4,
+    youtubeId: "Khz-pt1ZkuQ",
     sections: [
       {
         heading: "感情日記とは",
@@ -455,6 +459,7 @@ export const LESSONS: Lesson[] = [
     title: "ワーク② なりたい私",
     lead: "本当の願いを言葉にすると、その裏にあるテープが見えてきます。",
     minutes: 4,
+    youtubeId: "QbLNhZqc79Q",
     sections: [
       {
         heading: "誰もが、幸せになりたいと思っている",
@@ -541,6 +546,7 @@ export const LESSONS: Lesson[] = [
     title: "ワーク③ ピールダウンと、感情のゆるめ方",
     lead: "玉ねぎの皮をむくように、感情を一枚ずつ見ていきます。",
     minutes: 6,
+    youtubeId: "K3vlc7_TUJs",
     sections: [
       {
         heading: "ピールダウンとは",
