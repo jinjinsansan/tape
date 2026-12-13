@@ -668,6 +668,7 @@ export const LESSONS: Lesson[] = [
     title: "ふり返りと、この先の学び方",
     lead: "7回のふり返りと、もっと深く学びたい人のための「テープ式心理カウンセラー育成講座」（有料・全11回）のご案内です。",
     minutes: 6,
+    youtubeId: "2Ta8l9TaX7k",
     sections: [
       {
         heading: "7回のふり返り",
