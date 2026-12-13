@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Youtube, Twitter, ExternalLink } from "lucide-react";
 import { SITE_NAME_EN, SITE_NAME_JP, SITE_TITLE_FONT_CLASS } from "@/lib/branding";
 import { cn } from "@/lib/utils";
 
@@ -9,12 +8,6 @@ const footerLinks = [
   { label: "利用規約", href: "/terms" },
   { label: "プライバシーポリシー", href: "/privacy" },
   { label: "特定商取引法に基づく表示", href: "/legal/tokushoho" }
-];
-
-const socialLinks = [
-  { label: "メンタルAIチーム", href: "https://www.mentalai.team/", icon: ExternalLink },
-  { label: "YouTube", href: "https://www.youtube.com/channel/UCHWAYMRP3Ia7CgH6sg1USGg", icon: Youtube },
-  { label: "X (Twitter)", href: "https://x.com/iamiamthatthat", icon: Twitter }
 ];
 
 export function SiteFooter() {
@@ -36,20 +29,6 @@ export function SiteFooter() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#f0e4d8] px-3 py-1 text-xs font-semibold text-[#51433c] hover:bg-white/80"
-              >
-                <social.icon className="h-4 w-4" />
-                {social.label}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
       <p className="pb-6 text-center text-[11px] text-[#a4938a]">

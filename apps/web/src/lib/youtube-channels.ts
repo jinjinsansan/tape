@@ -21,6 +21,8 @@ export type YouTubeChannelFeed = {
 type ChannelConfig = {
   key: string;
   handle: string;
+  // 分かっているチャンネルID。ハンドルから調べられなかったときに使う。
+  knownChannelId?: string;
   name: string;
   description: string;
 };
@@ -29,6 +31,8 @@ export const YOUTUBE_CHANNELS: ChannelConfig[] = [
   {
     key: "namisapo",
     handle: "namisapo",
+    // これまでフッターの YouTube ボタンが指していたチャンネル
+    knownChannelId: "UCHWAYMRP3Ia7CgH6sg1USGg",
     name: "テープ式心理学チャンネル",
     description: "勉強会の録画や、テープ式心理学のお話"
   },
@@ -40,7 +44,6 @@ export const YOUTUBE_CHANNELS: ChannelConfig[] = [
   }
 ];
 
-const CHANNEL_ID_REVALIDATE_SECONDS = 60 * 60 * 24 * 7; // チャンネルIDは変わらないので1週間
 const FEED_REVALIDATE_SECONDS = 60 * 60; // 最新動画は1時間ごと
 const CHANNEL_ID_PATTERN = "UC[A-Za-z0-9_-]{22}";
 
@@ -89,36 +92,76 @@ export const parseChannelFeed = (xml: string, limit: number): YouTubeVideo[] => 
   return videos;
 };
 
+const BROWSER_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+
 const resolveChannelId = async (handle: string): Promise<string | null> => {
-  const response = await fetch(`https://www.youtube.com/@${handle}`, {
-    signal: AbortSignal.timeout(4000),
-    next: { revalidate: CHANNEL_ID_REVALIDATE_SECONDS },
-    headers: {
-      "Accept-Language": "ja,en;q=0.8",
-      // 同意確認の画面に飛ばされないようにする
-      Cookie: "SOCS=CAI; CONSENT=YES+1"
+  try {
+    // チャンネルのページは大きくてキャッシュに入らないことがあるので、キャッシュに頼らない。
+    const response = await fetch(`https://www.youtube.com/@${handle}`, {
+      signal: AbortSignal.timeout(6000),
+      cache: "no-store",
+      headers: {
+        "User-Agent": BROWSER_USER_AGENT,
+        "Accept-Language": "ja,en;q=0.8",
+        // 同意確認の画面に飛ばされないようにする
+        Cookie: "SOCS=CAI; CONSENT=YES+1"
+      }
+    });
+    if (!response.ok) {
+      console.warn("YouTube channel page not ok", { handle, status: response.status });
+      return null;
     }
-  });
-  if (!response.ok) return null;
-  return extractChannelId(await response.text());
+    return extractChannelId(await response.text());
+  } catch (error) {
+    console.warn("Failed to open YouTube channel page", { handle, error });
+    return null;
+  }
 };
 
+const fetchFeed = async (query: string, limit: number): Promise<YouTubeVideo[]> => {
+  const response = await fetch(`https://www.youtube.com/feeds/videos.xml?${query}`, {
+    signal: AbortSignal.timeout(6000),
+    next: { revalidate: FEED_REVALIDATE_SECONDS },
+    headers: { "User-Agent": BROWSER_USER_AGENT }
+  });
+  if (!response.ok) {
+    console.warn("YouTube feed not ok", { query, status: response.status });
+    return [];
+  }
+  return parseChannelFeed(await response.text(), limit);
+};
+
+// チャンネルごとの結果を、サーバーの中で1時間おぼえておく（毎回 YouTube に聞きに行かない）。
+const memory = new Map<string, { at: number; videos: YouTubeVideo[] }>();
+
 const fetchChannelVideos = async (channel: ChannelConfig, limit: number): Promise<YouTubeVideo[]> => {
+  const cached = memory.get(channel.key);
+  if (cached && Date.now() - cached.at < FEED_REVALIDATE_SECONDS * 1000 && cached.videos.length > 0) {
+    return cached.videos.slice(0, limit);
+  }
   try {
-    const channelId = await resolveChannelId(channel.handle);
-    if (!channelId) {
-      console.warn("YouTube channel id not found", { handle: channel.handle });
-      return [];
+    let videos: YouTubeVideo[] = [];
+    // 1) 分かっているIDがあれば、まずそれで取る（軽い）
+    if (channel.knownChannelId) {
+      videos = await fetchFeed(`channel_id=${channel.knownChannelId}`, limit);
     }
-    const response = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
-      signal: AbortSignal.timeout(4000),
-      next: { revalidate: FEED_REVALIDATE_SECONDS }
-    });
-    if (!response.ok) return [];
-    return parseChannelFeed(await response.text(), limit);
+    // 2) なければ、ハンドルからIDを調べて取る
+    if (videos.length === 0) {
+      const channelId = await resolveChannelId(channel.handle);
+      if (channelId) {
+        videos = await fetchFeed(`channel_id=${channelId}`, limit);
+      } else {
+        console.warn("YouTube channel id not found", { handle: channel.handle });
+      }
+    }
+    if (videos.length > 0) {
+      memory.set(channel.key, { at: Date.now(), videos });
+    }
+    return videos;
   } catch (error) {
     console.warn("Failed to load YouTube channel feed", { handle: channel.handle, error });
-    return [];
+    return cached?.videos.slice(0, limit) ?? [];
   }
 };
 
