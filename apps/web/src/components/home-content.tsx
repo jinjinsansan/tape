@@ -336,43 +336,44 @@ const AppTile = ({ title, subtitle, icon: Icon, bubbleClass, href, isExternal, b
   );
 };
 
-const lessonThumbnail = (lesson: Lesson) =>
-  lesson.youtubeId ? `https://i.ytimg.com/vi/${lesson.youtubeId}/mqdefault.jpg` : null;
+// 講座の回ごとのカード絵。YouTube の自動サムネイルは使わず、サイトの色合いで描く。
+const LESSON_TINTS = [
+  "from-[#fde4ea] via-[#fff1ee] to-[#fff6e6]",
+  "from-[#fff0e0] via-[#fff6ee] to-[#fde9ef]",
+  "from-[#f3ecff] via-[#fdf1f6] to-[#fff3e8]"
+];
 
-const LessonThumb = ({ lesson, large }: { lesson: Lesson; large?: boolean }) => {
-  const src = lessonThumbnail(lesson);
-  return (
-    <div className="relative aspect-video overflow-hidden rounded-xl bg-[#f6efe8]">
-      {src && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt=""
-          loading={large ? "eager" : "lazy"}
-          className="h-full w-full object-cover transition group-hover:scale-[1.03]"
-        />
+const LessonArt = ({ lesson, large }: { lesson: Lesson; large?: boolean }) => (
+  <div
+    className={cn(
+      "relative flex items-center justify-center overflow-hidden bg-gradient-to-br",
+      LESSON_TINTS[(lesson.no - 1) % LESSON_TINTS.length],
+      large ? "aspect-[2/1] rounded-2xl sm:aspect-[16/9]" : "aspect-[4/3] rounded-xl"
+    )}
+  >
+    <span
+      aria-hidden="true"
+      className={cn("absolute rounded-full bg-white/50", large ? "-right-8 -top-10 h-36 w-36" : "-right-5 -top-6 h-16 w-16")}
+    />
+    <span
+      aria-hidden="true"
+      className={cn("absolute rounded-full bg-white/40", large ? "-bottom-12 -left-8 h-32 w-32" : "-bottom-6 -left-4 h-14 w-14")}
+    />
+    <p className={cn("relative flex items-baseline font-bold text-[#c9677b]", SITE_TITLE_FONT_CLASS)}>
+      <span className={large ? "text-lg" : "text-[11px]"}>第</span>
+      <span className={cn("leading-none", large ? "mx-1.5 text-7xl" : "mx-0.5 text-4xl")}>{lesson.no}</span>
+      <span className={large ? "text-lg" : "text-[11px]"}>回</span>
+    </p>
+    <span
+      className={cn(
+        "absolute flex items-center justify-center rounded-full bg-white/90 text-[#d5798b] shadow-[0_4px_10px_rgba(213,121,139,0.2)]",
+        large ? "bottom-3 right-3 h-9 w-9" : "bottom-1.5 right-1.5 h-5 w-5"
       )}
-      <span className="absolute inset-0 flex items-center justify-center">
-        <span
-          className={cn(
-            "flex items-center justify-center rounded-full bg-white/90 text-[#d5798b] shadow-[0_6px_16px_rgba(81,67,60,0.25)]",
-            large ? "h-14 w-14" : "h-8 w-8"
-          )}
-        >
-          <Play className={cn("translate-x-[1px] fill-current", large ? "h-6 w-6" : "h-3.5 w-3.5")} />
-        </span>
-      </span>
-      <span
-        className={cn(
-          "absolute left-1.5 top-1.5 rounded-full bg-[#51433c]/85 font-bold text-white",
-          large ? "px-3 py-1 text-xs" : "px-2 py-0.5 text-[10px]"
-        )}
-      >
-        第{lesson.no}回
-      </span>
-    </div>
-  );
-};
+    >
+      <Play className={cn("translate-x-[0.5px] fill-current", large ? "h-4 w-4" : "h-2.5 w-2.5")} />
+    </span>
+  </div>
+);
 
 // ミシェルのLINEなどから来た人が、最初に見る無料動画（第1回）をすぐ見つけられるようにする欄
 const FreeCourseSection = () => {
@@ -391,7 +392,7 @@ const FreeCourseSection = () => {
           href={`/learn/${first.slug}`}
           className="group grid gap-3 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d8c4] sm:grid-cols-2 sm:items-center sm:gap-5"
         >
-          <LessonThumb lesson={first} large />
+          <LessonArt lesson={first} large />
           <div className="space-y-2 px-1 pb-1 sm:px-0">
             <p className="inline-block rounded-full bg-[#d5798b] px-3 py-1 text-[11px] font-bold text-white">
               まずはここから・無料の動画
@@ -427,7 +428,7 @@ const FreeCourseSection = () => {
                   href={`/learn/${lesson.slug}`}
                   className="group block space-y-1.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d8c4]"
                 >
-                  <LessonThumb lesson={lesson} />
+                  <LessonArt lesson={lesson} />
                   <p className="line-clamp-2 text-[11px] font-medium leading-snug text-[#513c32] group-hover:text-[#b06a3b] sm:text-xs">
                     {lesson.title}
                   </p>
