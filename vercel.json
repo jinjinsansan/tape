@@ -9,10 +9,6 @@
       "schedule": "0 13 * * *"
     },
     {
-      "path": "/api/internal/cron/michelle-daily-diary",
-      "schedule": "0 23 * * *"
-    },
-    {
       "path": "/api/internal/cron/onboarding-emails",
       "schedule": "0 3 * * *"
     }
