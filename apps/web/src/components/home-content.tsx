@@ -17,7 +17,6 @@ import {
   Sparkles,
   UserCircle,
   Users,
-  Youtube,
   ArrowRight,
   Play
 } from "lucide-react";
@@ -25,7 +24,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { COURSE_TITLE, LESSONS, type Lesson } from "@/content/tape-basics";
 import { SITE_NAME_EN, SITE_NAME_JP, SITE_TITLE_FONT_CLASS } from "@/lib/branding";
 import type { NamisapoNewsItem } from "@/lib/namisapo";
-import type { YouTubeChannelFeed } from "@/lib/youtube-channels";
 import { LINE_URL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +48,6 @@ type AppShortcut = {
 type HomeContentProps = {
   newsItems: NamisapoNewsItem[];
   viewerRole: string | null;
-  youtubeChannels?: YouTubeChannelFeed[];
 };
 
 const APP_SHORTCUTS: AppShortcut[] = [
@@ -173,7 +170,7 @@ const canAccessShortcut = (shortcut: AppShortcut, role: PrivilegedRole | null) =
   return shortcut.requiresRole.includes(role);
 };
 
-export function HomeContent({ newsItems, viewerRole, youtubeChannels = [] }: HomeContentProps) {
+export function HomeContent({ newsItems, viewerRole }: HomeContentProps) {
   const privilegedRole = normalizePrivilegedRole(viewerRole);
 
   return (
@@ -211,20 +208,6 @@ export function HomeContent({ newsItems, viewerRole, youtubeChannels = [] }: Hom
             );
           })}
         </div>
-
-        {youtubeChannels.length > 0 && (
-          <section className="space-y-4 text-left">
-            <div className="flex items-center gap-3">
-              <h2 className="shrink-0 text-sm font-semibold tracking-[0.15em] text-[#8b7a71]">YouTube</h2>
-              <span className="h-px flex-1 bg-[#f0e4d8]" aria-hidden="true" />
-            </div>
-            <div className="space-y-4">
-              {youtubeChannels.map((channel) => (
-                <YouTubeChannelBlock key={channel.key} channel={channel} />
-              ))}
-            </div>
-          </section>
-        )}
 
         <div className="space-y-6">
           {newsItems && newsItems.length > 0 && (
@@ -441,51 +424,6 @@ const FreeCourseSection = () => {
     </section>
   );
 };
-
-const YouTubeChannelBlock = ({ channel }: { channel: YouTubeChannelFeed }) => (
-  <div className="rounded-3xl border border-[#f0e4d8] bg-white/95 p-4 shadow-[0_8px_20px_rgba(81,67,60,0.06)] sm:p-5">
-    <div className="flex items-center justify-between gap-3">
-      <div className="flex min-w-0 items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#fff1f0] text-[#f02d2d]">
-          <Youtube className="h-5 w-5" />
-        </span>
-        <div className="min-w-0">
-          <p className="text-sm font-semibold leading-snug text-[#513c32]">{channel.name}</p>
-          <p className="text-[11px] leading-snug text-[#8b7a71] sm:text-xs">{channel.description}</p>
-        </div>
-      </div>
-      <a
-        href={channel.channelUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="shrink-0 rounded-full border border-[#f6c9c5] px-3 py-1.5 text-xs font-semibold text-[#d93025] transition hover:bg-[#fff1f0]"
-      >
-        チャンネルを見る
-      </a>
-    </div>
-    {channel.videos.length > 0 && (
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {channel.videos.map((video) => (
-          <a key={video.id} href={video.url} target="_blank" rel="noreferrer" className="group block space-y-1.5">
-            <div className="aspect-video overflow-hidden rounded-xl bg-[#f6efe8]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={video.thumbnailUrl}
-                alt=""
-                loading="lazy"
-                className="h-full w-full object-cover transition group-hover:scale-[1.03]"
-              />
-            </div>
-            <p className="line-clamp-2 text-xs font-medium leading-snug text-[#513c32] group-hover:text-[#b06a3b]">
-              {video.title}
-            </p>
-            {video.publishedAt && <p className="text-[10px] text-[#a8988f]">{formatDate(video.publishedAt)}</p>}
-          </a>
-        ))}
-      </div>
-    )}
-  </div>
-);
 
 const LogoutButton = () => {
   const router = useRouter();
