@@ -103,7 +103,9 @@ export async function PATCH(request: Request, context: { params: { entryId: stri
 
   const payload = parsed.data;
   const feelings = payload.feelings as DiaryFeelingInput[] | undefined;
-  const visibility = payload.visibility as DiaryVisibility | undefined;
+  // 掲示板（みんなの日記）は終了。「public」への変更は受け付けず、公開設定は今のまま残す。
+  const visibility =
+    payload.visibility === "public" ? undefined : (payload.visibility as DiaryVisibility | undefined);
 
   let published_at: string | null | undefined;
   if (visibility) {

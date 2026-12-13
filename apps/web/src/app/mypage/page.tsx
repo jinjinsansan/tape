@@ -68,7 +68,7 @@ export default async function MyPage() {
             <p className="text-xs font-semibold tracking-[0.4em] text-[#92b4d6]">MY PAGE</p>
             <h1 className="text-3xl font-bold text-[#51433c]">プロフィール設定</h1>
             <p className="text-sm text-[#8b7a71]">
-              「みんなの日記」や各種サービスで表示される情報をここで変更できます。
+              各種サービスで表示される情報をここで変更できます。
             </p>
           </header>
 

@@ -106,8 +106,10 @@ export async function POST(request: Request) {
 
   const data = parsed.data;
   const feelings = (data.feelings ?? []) as DiaryFeelingInput[];
-  const visibility = (data.visibility ?? "private") as DiaryVisibility;
-  const published_at = visibility === "public" ? new Date().toISOString() : null;
+  // 掲示板（みんなの日記）は終了。「public」で届いても非公開として保存する。
+  const requestedVisibility = (data.visibility ?? "private") as DiaryVisibility;
+  const visibility: DiaryVisibility = requestedVisibility === "public" ? "private" : requestedVisibility;
+  const published_at = null;
 
   try {
     const entry = await createDiaryEntry(supabase, user!.id, {
@@ -127,7 +129,7 @@ export async function POST(request: Request) {
       published_at,
       is_ai_comment_public: data.isAiCommentPublic ?? false,
       is_counselor_comment_public: data.isCounselorCommentPublic ?? false,
-      is_shareable: visibility === "public" ? data.isShareable ?? true : false
+      is_shareable: false
     }, feelings);
 
     if (entry) {
