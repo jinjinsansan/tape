@@ -16,7 +16,6 @@ import {
 } from "@/server/emails";
 import { createNotification, notifyAdmin } from "@/server/services/notifications";
 import { getSupabaseAdminClient } from "@/server/supabase";
-import { getOrCreateWallet, consumeWallet, topUpWallet } from "@/server/services/wallet";
 
 type Supabase = SupabaseClient<Database>;
 
@@ -331,6 +330,20 @@ type CancelBookingOptions = {
   allowCounselorActor?: boolean;
 };
 
+const notifyRefundNeeded = async (bookingId: string, priceCents: number, reason: string) => {
+  try {
+    await notifyAdmin({
+      type: "booking.refund_needed.admin",
+      category: "booking",
+      title: "支払い済みの予約がキャンセルされました（返金の確認）",
+      body: `支払い済みの予約がキャンセルされました（${reason}）。PayPal の画面から返金の対応をお願いします。\n予約ID: ${bookingId}\n金額: ¥${Math.round(priceCents / 100).toLocaleString()}`,
+      data: { booking_id: bookingId, amount_cents: priceCents }
+    });
+  } catch (error) {
+    console.error("Failed to notify admin about refund", { bookingId, error });
+  }
+};
+
 export const cancelBooking = async (
   bookingId: string,
   userId: string,
@@ -388,10 +401,9 @@ export const cancelBooking = async (
     status: "cancelled"
   };
 
+  // 返金は自動では行わない。支払い済みの予約は「支払い済み」のまま残し、
+  // 運営に知らせて PayPal の画面から返金してもらう。
   const shouldRefund = booking.payment_status === "paid";
-  if (shouldRefund) {
-    updates.payment_status = "refunded";
-  }
 
   const { error: cancelError } = await supabase
     .from("counselor_bookings")
@@ -403,10 +415,7 @@ export const cancelBooking = async (
   }
 
   if (shouldRefund) {
-    await topUpWallet(booking.client_user_id, booking.price_cents, {
-      reason: "Booking cancelled",
-      bookingId
-    });
+    await notifyRefundNeeded(booking.id, booking.price_cents, "本人によるキャンセル");
   }
 
   const { data: cancelledBooking } = await supabase
@@ -448,14 +457,15 @@ export const postIntroMessage = async (payload: IntroMessagePayload) => {
   }
 };
 
-const ensureClientWalletBalance = async (userId: string, amount: number) => {
-  const wallet = await getOrCreateWallet(userId);
-  if (wallet.balance_cents < amount) {
-    throw new SlotUnavailableError("ウォレット残高が不足しています。");
-  }
+export type BookingPayment = {
+  method: "paypal";
+  paypalOrderId: string;
+  paypalCaptureId: string | null;
+  amountCents: number;
 };
 
-export const confirmBooking = async (bookingId: string, userId: string) => {
+// 予約を「確定・支払い済み」にする。支払い（PayPal の確定）が済んだあとにだけ呼ぶこと。
+export const confirmBooking = async (bookingId: string, userId: string, payment: BookingPayment) => {
   const supabase = getSupabaseAdminClient();
   const { data: booking, error } = await supabase
     .from("counselor_bookings")
@@ -473,9 +483,23 @@ export const confirmBooking = async (bookingId: string, userId: string) => {
   if (booking.status !== "pending") {
     throw new SlotUnavailableError("Booking is not pending");
   }
+  if (payment.amountCents !== booking.price_cents) {
+    throw new SlotUnavailableError("Payment amount does not match the booking");
+  }
 
-  await ensureClientWalletBalance(userId, booking.price_cents);
-  await consumeWallet(userId, booking.price_cents, { bookingId });
+  const { error: paymentError } = await supabase.from("counselor_booking_payments").insert({
+    booking_id: booking.id,
+    amount_cents: payment.amountCents,
+    status: "completed",
+    metadata: {
+      payment_method: payment.method,
+      paypal_order_id: payment.paypalOrderId,
+      paypal_capture_id: payment.paypalCaptureId
+    }
+  });
+  if (paymentError) {
+    throw paymentError;
+  }
 
   if (booking.slot_id) {
     await markSlotStatus(supabase, booking.slot_id, "booked", { held_until: null });
@@ -843,24 +867,16 @@ export const adminCancelBooking = async (bookingId: string) => {
 
   const { error: cancelError } = await supabase
     .from("counselor_bookings")
-    .update({ status: "cancelled", payment_status: "refunded" })
+    .update({ status: "cancelled" })
     .eq("id", bookingId);
 
   if (cancelError) throw cancelError;
 
-  // Refund if paid (after status update to prevent race)
+  // 返金は自動では行わない。支払い済みなら運営に知らせる。
   if (booking.payment_status === "paid") {
-    try {
-      await topUpWallet(booking.client_user_id, booking.price_cents, {
-        reason: "Admin cancellation refund",
-        bookingId
-      });
-    } catch (refundError) {
-      console.error("Failed to refund wallet after booking cancellation", { bookingId, userId: booking.client_user_id, error: refundError });
-      // In a real system, this should trigger an alert for manual intervention
-    }
+    await notifyRefundNeeded(bookingId, booking.price_cents, "運営によるキャンセル");
   }
-  
+
   // Return booking for email notification
   const { data: cancelledBooking } = await supabase
     .from("counselor_bookings")

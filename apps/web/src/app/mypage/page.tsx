@@ -6,7 +6,6 @@ import { createSupabaseRouteClient } from "@/lib/supabase/route-client";
 import { getRouteUser, SupabaseAuthUnavailableError } from "@/lib/supabase/auth-helpers";
 import { MyPageClient } from "./my-page-client";
 import { MyBookingsClient } from "./my-bookings-client";
-import { WalletClient } from "./wallet-client";
 import { NotificationsClient } from "./notifications-client";
 
 export default async function MyPage() {
@@ -56,7 +55,6 @@ export default async function MyPage() {
 
   const sections = [
     { title: "お知らせ受信箱", content: <NotificationsClient /> },
-    { title: "ウォレット", content: <WalletClient /> },
     { title: "カウンセリング予約", content: <MyBookingsClient /> }
   ];
 

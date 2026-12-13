@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { createSupabaseRouteClient } from "@/lib/supabase/route-client";
 import { getRouteUser, SupabaseAuthUnavailableError } from "@/lib/supabase/auth-helpers";
-import { createBooking, CounselorNotFoundError, SlotUnavailableError, confirmBooking } from "@/server/services/counselors";
+import { createBooking, CounselorNotFoundError, SlotUnavailableError } from "@/server/services/counselors";
 
 const paramsSchema = z.object({ slug: z.string().min(1) });
 const bodySchema = z.object({
@@ -57,13 +57,8 @@ export async function POST(request: Request, context: { params: { slug: string }
       slotId: parsed.data.slotId ?? null
     });
 
-    let bookingResponse = result.booking;
-
-    if (parsed.data.payNow) {
-      bookingResponse = await confirmBooking(result.booking.id, userId);
-    }
-
-    return NextResponse.json({ booking: bookingResponse, chatId: result.chatId });
+    // 支払いは PayPal の直接決済（/bookings/[bookingId]/paypal）で行う。ここでは予約を作るだけ。
+    return NextResponse.json({ booking: result.booking, chatId: result.chatId });
   } catch (error) {
     if (error instanceof CounselorNotFoundError) {
       return NextResponse.json({ error: "Counselor not found" }, { status: 404 });

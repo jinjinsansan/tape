@@ -21,14 +21,14 @@ const CATEGORY_TABS: { key: NotificationCategoryKey; label: string }[] = [
   { key: "all", label: "すべて" },
   { key: "announcement", label: "運営" },
   { key: "booking", label: "予約" },
-  { key: "wallet", label: "ポイント" },
+  { key: "wallet", label: "決済" },
   { key: "other", label: "その他" }
 ];
 
 const CATEGORY_LABEL: Record<Exclude<NotificationCategoryKey, "all">, string> = {
   announcement: "運営からのお知らせ",
   booking: "カウンセリング予約",
-  wallet: "ポイント・決済",
+  wallet: "決済",
   other: "その他"
 };
 
