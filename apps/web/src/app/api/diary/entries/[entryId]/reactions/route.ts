@@ -37,9 +37,9 @@ const requireUser = async (supabase: ReturnType<typeof createSupabaseRouteClient
   }
 };
 
-export async function POST(request: Request, context: { params: { entryId: string } }) {
-  const { entryId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function POST(request: Request, context: { params: Promise<{ entryId: string }> }) {
+  const { entryId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response, user } = await requireUser(supabase, "Diary reaction create");
@@ -83,9 +83,9 @@ export async function POST(request: Request, context: { params: { entryId: strin
   }
 }
 
-export async function DELETE(request: Request, context: { params: { entryId: string } }) {
-  const { entryId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function DELETE(request: Request, context: { params: Promise<{ entryId: string }> }) {
+  const { entryId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response, user } = await requireUser(supabase, "Diary reaction delete");

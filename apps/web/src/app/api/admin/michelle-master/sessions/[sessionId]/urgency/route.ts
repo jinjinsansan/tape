@@ -8,10 +8,8 @@ const urgencySchema = z.object({
   notes: z.string().optional(),
 });
 
-export async function PATCH(
-  request: Request,
-  { params }: { params: { sessionId: string } }
-) {
+export async function PATCH(request: Request, props: { params: Promise<{ sessionId: string }> }) {
+  const params = await props.params;
   // Verify master authentication
   if (!verifyMasterAuth()) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

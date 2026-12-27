@@ -13,9 +13,9 @@ const paramsSchema = z.object({
   reviewId: z.string().uuid()
 });
 
-export async function DELETE(_: Request, context: { params: { slug: string; reviewId: string } }) {
-  const { reviewId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function DELETE(_: Request, context: { params: Promise<{ slug: string; reviewId: string }> }) {
+  const { reviewId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   let viewerId: string | null = null;

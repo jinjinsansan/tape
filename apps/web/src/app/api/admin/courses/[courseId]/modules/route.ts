@@ -5,11 +5,9 @@ import { createSupabaseRouteClient } from "@/lib/supabase/route-client";
 import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 import { getSupabaseAdminClient } from "@/server/supabase";
 
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { courseId: string } }
-) {
-  const cookieStore = cookies();
+export async function POST(req: NextRequest, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin create course module");
   if (response) return response;
@@ -43,11 +41,9 @@ export async function POST(
   }
 }
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { courseId: string } }
-) {
-  const cookieStore = cookies();
+export async function GET(req: NextRequest, props: { params: Promise<{ courseId: string }> }) {
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin list course modules");
   if (response) return response;

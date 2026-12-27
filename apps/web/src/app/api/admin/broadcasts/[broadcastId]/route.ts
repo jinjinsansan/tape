@@ -10,13 +10,13 @@ const paramsSchema = z.object({
   broadcastId: z.string().uuid()
 });
 
-export async function DELETE(_: Request, context: { params: { broadcastId: string } }) {
-  const parsed = paramsSchema.safeParse(context.params);
+export async function DELETE(_: Request, context: { params: Promise<{ broadcastId: string }> }) {
+  const parsed = paramsSchema.safeParse((await context.params));
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid broadcast id" }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin delete broadcast");
   if (response) return response;

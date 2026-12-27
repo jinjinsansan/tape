@@ -6,7 +6,7 @@ import { getRouteUser, SupabaseAuthUnavailableError } from "@/lib/supabase/auth-
 import { getSupabaseAdminClient } from "@/server/supabase";
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   try {
@@ -38,7 +38,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   let user;
 

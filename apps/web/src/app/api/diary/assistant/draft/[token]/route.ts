@@ -15,13 +15,13 @@ const handleAuthError = (error: unknown) => {
   return null;
 };
 
-export async function GET(_: Request, context: { params: { token: string } }) {
-  const token = context.params.token;
+export async function GET(_: Request, context: { params: Promise<{ token: string }> }) {
+  const token = (await context.params).token;
   if (!token) {
     return NextResponse.json({ error: "Missing token" }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   try {

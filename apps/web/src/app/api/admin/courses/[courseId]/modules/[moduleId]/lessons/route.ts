@@ -7,9 +7,10 @@ import { getSupabaseAdminClient } from "@/server/supabase";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { courseId: string; moduleId: string } }
+  props: { params: Promise<{ courseId: string; moduleId: string }> }
 ) {
-  const cookieStore = cookies();
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin create course lesson");
   if (response) return response;
@@ -61,9 +62,10 @@ export async function POST(
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { courseId: string; moduleId: string } }
+  props: { params: Promise<{ courseId: string; moduleId: string }> }
 ) {
-  const cookieStore = cookies();
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin list course lessons");
   if (response) return response;

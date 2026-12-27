@@ -7,7 +7,7 @@ import { getSupabaseAdminClient } from "@/server/supabase";
 import { sendOnboardingEmail } from "@/server/services/onboarding-emails";
 
 export async function POST(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
   const authHeader = request.headers.get("authorization") ?? undefined;
   const accessToken = authHeader?.toLowerCase().startsWith("bearer ")

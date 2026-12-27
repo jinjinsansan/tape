@@ -70,7 +70,7 @@ export async function GET(request: Request) {
     ? authHeader.slice(7)
     : null;
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
   const { response, user } = await requireUser(supabase, "Diary self assessments list", accessToken);
   if (response) {
@@ -100,7 +100,7 @@ export async function POST(request: Request) {
     ? authHeader.slice(7)
     : null;
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
   const { response, user } = await requireUser(supabase, "Diary self assessment create", accessToken);
   if (response) {

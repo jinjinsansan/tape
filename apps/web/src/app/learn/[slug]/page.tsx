@@ -8,19 +8,21 @@ import { shippori } from "@/lib/fonts";
 import { LINE_URL } from "@/lib/site-config";
 
 export const dynamic = "force-static";
-export const dynamicParams = false;
+// Cloudflare では先に作った分の置き場が無いと 404 になるので、その場で作る (知らない slug は下の notFound で 404)
 
 export function generateStaticParams() {
   return LESSONS.map((l) => ({ slug: l.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const lesson = getLesson(params.slug);
   if (!lesson) return {};
   return { title: `${lesson.title} | ${COURSE_TITLE}`, description: lesson.lead };
 }
 
-export default function LessonPage({ params }: { params: { slug: string } }) {
+export default async function LessonPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const lesson = getLesson(params.slug);
   if (!lesson) notFound();
   const prev = LESSONS.find((l) => l.no === lesson.no - 1);

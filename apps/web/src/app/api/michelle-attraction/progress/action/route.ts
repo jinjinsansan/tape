@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   }
 
   const { sessionId, action } = parsed.data;
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient<Database>(cookieStore) as unknown as AttractionSupabase;
   let user;
   try {

@@ -44,6 +44,26 @@ export async function getSubscription(
   return response.json() as Promise<any>;
 }
 
+/** 契約を PayPal に聞く。PayPal に無ければ null、聞けなかった時は例外 (知らせを確かめるのに使う) */
+export async function lookupSubscription(subscriptionId: string): Promise<{
+  id: string;
+  status: string;
+  custom_id?: string;
+  billing_info?: { next_billing_time?: string };
+} | null> {
+  const token = await getAccessToken();
+  if (!token) throw new Error("PayPal token unavailable");
+  const response = await fetch(
+    `${PAYPAL_API_BASE}/v1/billing/subscriptions/${encodeURIComponent(subscriptionId)}`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`PayPal lookup failed: ${response.status}`);
+  const sub = (await response.json()) as { id: string; status: string };
+  if (sub.id !== subscriptionId) throw new Error("PayPal lookup mismatch");
+  return sub;
+}
+
 /** サブスクリプションをキャンセル */
 export async function cancelSubscription(
   subscriptionId: string,

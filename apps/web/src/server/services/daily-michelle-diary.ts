@@ -1,31 +1,17 @@
 import { randomInt } from "node:crypto";
-import { existsSync } from "node:fs";
-import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 import type { Json } from "@tape/supabase";
+
+import diaryMd from "@/server/data/michelle-diary-md.json";
 
 import { getMichelleDailyDiaryUserId } from "@/lib/env";
 import { MICHELLE_AI_ENABLED } from "@/lib/feature-flags";
 import { getMichelleOpenAIClient } from "@/lib/michelle/openai";
 import { getSupabaseAdminClient } from "@/server/supabase";
 
-const resolveKnowledgeRoot = () => {
-  const candidates = [
-    path.join(process.cwd(), "md", "michelle"),
-    path.join(process.cwd(), "apps", "web", "md", "michelle")
-  ];
-
-  for (const candidate of candidates) {
-    if (existsSync(candidate)) {
-      return candidate;
-    }
-  }
-
-  throw new Error(`Michelle knowledge directory not found. Checked: ${candidates.join(", ")}`);
-};
-
-const KNOWLEDGE_ROOT = resolveKnowledgeRoot();
+// md/michelle の中身 (Cloudflare Workers はファイルを読めないので組み込む)
+const KNOWLEDGE = diaryMd as Record<string, string>;
 const DAILY_SETTING_KEY = "michelle_daily_diary_state";
 const DAILY_MODEL = process.env.MICHELLE_DAILY_DIARY_MODEL || "gpt-4o-mini";
 const POST_HOUR_JST = 8;
@@ -68,30 +54,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   "05_kaihou_technique": "解放テクニック"
 };
 
-let cachedKnowledgeFiles: Promise<string[]> | null = null;
-
-const collectKnowledgeFiles = async (dir: string): Promise<string[]> => {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const files: string[] = [];
-
-  for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      files.push(...(await collectKnowledgeFiles(fullPath)));
-    } else if (entry.isFile() && entry.name.endsWith(".md") && entry.name !== "README_filename_mapping.md") {
-      files.push(fullPath);
-    }
-  }
-
-  return files;
-};
-
-const getKnowledgeFiles = () => {
-  if (!cachedKnowledgeFiles) {
-    cachedKnowledgeFiles = collectKnowledgeFiles(KNOWLEDGE_ROOT).then((files) => files.sort());
-  }
-  return cachedKnowledgeFiles;
-};
+const getKnowledgeFiles = async () => Object.keys(KNOWLEDGE).sort();
 
 const getJstContext = (date = new Date()): JstContext => {
   const formatter = new Intl.DateTimeFormat("ja-JP", {
@@ -155,9 +118,8 @@ const selectKnowledge = async (): Promise<KnowledgeSelection> => {
     nextIndex = randomInt(files.length);
   }
 
-  const absolutePath = files[nextIndex];
-  const relativePath = path.relative(KNOWLEDGE_ROOT, absolutePath);
-  const content = await readFile(absolutePath, "utf-8");
+  const relativePath = files[nextIndex];
+  const content = KNOWLEDGE[relativePath];
   const categorySlug = relativePath.split(path.sep)[0] ?? "";
   const title = extractTitle(content) ?? slugToTitle(relativePath);
 

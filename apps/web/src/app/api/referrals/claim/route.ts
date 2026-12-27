@@ -11,7 +11,7 @@ const bodySchema = z.object({ code: z.string().optional() }).optional();
 const REFERRAL_COOKIE = "tape_referral_code";
 
 export async function POST(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   try {

@@ -21,7 +21,7 @@ const countRows = async (
 };
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response } = await ensureAdmin(supabase, "Admin stats");

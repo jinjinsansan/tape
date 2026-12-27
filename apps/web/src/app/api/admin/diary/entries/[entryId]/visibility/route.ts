@@ -9,9 +9,9 @@ import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 const paramsSchema = z.object({ entryId: z.string().uuid() });
 const bodySchema = z.object({ visibility: z.enum(["public", "followers", "private"]) });
 
-export async function PATCH(request: Request, context: { params: { entryId: string } }) {
-  const { entryId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function PATCH(request: Request, context: { params: Promise<{ entryId: string }> }) {
+  const { entryId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response, user } = await ensureAdmin(supabase, "Admin update diary visibility");

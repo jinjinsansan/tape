@@ -4,12 +4,13 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
-export default function CounselorProfilePage({ params }: Props) {
+export default async function CounselorProfilePage(props: Props) {
+  const params = await props.params;
   return (
     <div className="min-h-screen bg-tape-cream px-4 py-12 md:px-8">
       <header className="mx-auto max-w-5xl mb-8">

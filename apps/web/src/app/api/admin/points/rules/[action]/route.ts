@@ -15,15 +15,15 @@ const bodySchema = z.object({
   isActive: z.boolean().optional()
 });
 
-export async function PATCH(request: Request, context: { params: { action: string } }) {
-  const { action } = paramsSchema.parse(context.params);
+export async function PATCH(request: Request, context: { params: Promise<{ action: string }> }) {
+  const { action } = paramsSchema.parse((await context.params));
   const body = await request.json().catch(() => null);
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response, user } = await ensureAdmin(supabase, "Update point rule");
   if (response) return response;

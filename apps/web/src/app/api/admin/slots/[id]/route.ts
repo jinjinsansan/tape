@@ -8,9 +8,9 @@ import { deleteSlot, getSlot, getCounselorByAuthUser } from "@/server/services/c
 
 const paramsSchema = z.object({ id: z.string().uuid() });
 
-export async function DELETE(_: Request, context: { params: { id: string } }) {
-  const { id } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function DELETE(_: Request, context: { params: Promise<{ id: string }> }) {
+  const { id } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   try {

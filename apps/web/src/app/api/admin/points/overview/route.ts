@@ -6,7 +6,7 @@ import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 import { fetchPointRules, listAllRedemptions, listAllRewards, fetchPointAnalytics } from "@/server/services/points";
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response, user } = await ensureAdmin(supabase, "Admin point overview");
   if (response) return response;

@@ -5,8 +5,8 @@ import { listAvailableSlots, getCounselor, CounselorNotFoundError } from "@/serv
 
 const paramsSchema = z.object({ slug: z.string().min(1) });
 
-export async function GET(_: Request, context: { params: { slug: string } }) {
-  const { slug } = paramsSchema.parse(context.params);
+export async function GET(_: Request, context: { params: Promise<{ slug: string }> }) {
+  const { slug } = paramsSchema.parse((await context.params));
   try {
     const counselor = await getCounselor(slug);
     const slots = await listAvailableSlots(counselor.id);

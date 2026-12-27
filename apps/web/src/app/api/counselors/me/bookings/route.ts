@@ -6,7 +6,7 @@ import { getRouteUser } from "@/lib/supabase/auth-helpers";
 import { getCounselorByAuthUser, listCounselorDashboardBookings } from "@/server/services/counselors";
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   try {

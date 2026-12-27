@@ -7,7 +7,7 @@ import { getOrCreateWallet } from "@/server/services/wallet";
 import { getSupabaseAdminClient } from "@/server/supabase";
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   try {

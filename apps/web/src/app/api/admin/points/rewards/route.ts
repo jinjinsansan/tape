@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Create point reward");
   if (response) return response;

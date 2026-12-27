@@ -14,7 +14,7 @@ const broadcastSchema = z.object({
 });
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin list broadcasts");
   if (response) return response;
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "個別配信の対象を選択してください" }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response, user } = await ensureAdmin(supabase, "Admin create broadcast");
   if (response || !user) return response ?? NextResponse.json({ error: "Unauthorized" }, { status: 401 });

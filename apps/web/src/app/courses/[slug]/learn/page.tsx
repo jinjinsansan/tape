@@ -6,10 +6,11 @@ import { getInstallmentCourseConfig } from "@/server/services/courses";
 import { CourseLearnClient } from "./course-learn-client";
 
 type PageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
-export default async function CourseLearnPage({ params }: PageProps) {
+export default async function CourseLearnPage(props: PageProps) {
+  const params = await props.params;
   const { slug } = params;
   const supabase = getSupabaseAdminClient();
   const user = await getRouteUser();

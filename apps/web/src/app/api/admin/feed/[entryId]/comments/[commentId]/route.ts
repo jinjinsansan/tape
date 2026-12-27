@@ -7,9 +7,10 @@ import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { entryId: string; commentId: string } }
+  props: { params: Promise<{ entryId: string; commentId: string }> }
 ) {
-  const cookieStore = cookies();
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response } = await ensureAdmin(supabase, "Delete comment");

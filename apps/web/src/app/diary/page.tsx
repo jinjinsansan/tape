@@ -33,7 +33,7 @@ const resourceLinks = [
 ];
 
 export default async function DiaryPage() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   let user: User | null = null;
   let initialEntries = [];

@@ -10,9 +10,9 @@ const paramsSchema = z.object({
   chunkId: z.string()
 });
 
-export async function GET(_: Request, context: { params: { chunkId: string } }) {
-  const { chunkId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function GET(_: Request, context: { params: Promise<{ chunkId: string }> }) {
+  const { chunkId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin comics chunk detail");
   if (response) return response;

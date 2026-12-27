@@ -6,7 +6,7 @@ import { getSystemHealth } from "@/server/services/admin";
 import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin system health");
   if (response) return response;

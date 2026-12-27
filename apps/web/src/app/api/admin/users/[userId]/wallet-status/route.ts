@@ -10,15 +10,15 @@ import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 const paramsSchema = z.object({ userId: z.string().uuid() });
 const bodySchema = z.object({ status: z.enum(["active", "locked"]) });
 
-export async function PATCH(request: Request, context: { params: { userId: string } }) {
-  const { userId } = paramsSchema.parse(context.params);
+export async function PATCH(request: Request, context: { params: Promise<{ userId: string }> }) {
+  const { userId } = paramsSchema.parse((await context.params));
   const body = await request.json().catch(() => null);
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin wallet status");
   if (response) return response;

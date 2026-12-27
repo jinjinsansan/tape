@@ -7,11 +7,9 @@ import { getUserInsightsForAdmin } from "@/server/services/admin";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(
-  _request: Request,
-  { params }: { params: { userId: string } }
-) {
-  const cookieStore = cookies();
+export async function GET(_request: Request, props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin user insights");
   if (response) return response;

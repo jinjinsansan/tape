@@ -6,7 +6,7 @@ import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 import { listAllKnowledgeChunks, searchKnowledgeChunks } from "@/server/services/knowledge";
 
 export async function GET(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin comics chunk search");
   if (response) return response;

@@ -6,7 +6,7 @@ import { getSupabaseAdminClient } from "@/server/supabase";
 import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 
 export async function GET(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response } = await ensureAdmin(supabase, "Admin diary entries");

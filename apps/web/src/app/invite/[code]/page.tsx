@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { ReferralCookieSetter } from "./cookie-setter";
 
-export default function InviteLanding({ params }: { params: { code: string } }) {
+export default async function InviteLanding(props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const normalizedCode = decodeURIComponent(params.code).trim();
 
   return (

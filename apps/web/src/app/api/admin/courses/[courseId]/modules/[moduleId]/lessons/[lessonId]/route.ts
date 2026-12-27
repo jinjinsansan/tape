@@ -7,11 +7,10 @@ import { getSupabaseAdminClient } from "@/server/supabase";
 
 export async function PUT(
   req: NextRequest,
-  {
-    params,
-  }: { params: { courseId: string; moduleId: string; lessonId: string } }
+  props: { params: Promise<{ courseId: string; moduleId: string; lessonId: string }> }
 ) {
-  const cookieStore = cookies();
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin update course lesson");
   if (response) return response;
@@ -58,11 +57,10 @@ export async function PUT(
 
 export async function DELETE(
   req: NextRequest,
-  {
-    params,
-  }: { params: { courseId: string; moduleId: string; lessonId: string } }
+  props: { params: Promise<{ courseId: string; moduleId: string; lessonId: string }> }
 ) {
-  const cookieStore = cookies();
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin delete course lesson");
   if (response) return response;

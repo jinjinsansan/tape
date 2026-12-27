@@ -57,7 +57,7 @@ export async function GET(request: Request) {
     ? authHeader.slice(7)
     : null;
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
 
   let userId: string | undefined;
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     ? authHeader.slice(7)
     : null;
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
 
   const { response, user } = await requireUser(supabase, "Diary entry create", accessToken);

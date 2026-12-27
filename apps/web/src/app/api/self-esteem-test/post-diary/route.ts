@@ -10,7 +10,7 @@ import {
 } from "@/server/services/self-esteem-test";
 
 export async function POST(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
   const user = await getRouteUser(supabase, "Self esteem diary");
   if (!user) {

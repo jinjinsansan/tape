@@ -10,9 +10,9 @@ const paramsSchema = z.object({
   slug: z.string().min(1)
 });
 
-export async function GET(_: Request, context: { params: { slug: string } }) {
-  const { slug } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function GET(_: Request, context: { params: Promise<{ slug: string }> }) {
+  const { slug } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   let userId: string | null = null;

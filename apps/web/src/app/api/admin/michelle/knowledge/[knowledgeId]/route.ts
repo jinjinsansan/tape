@@ -8,9 +8,9 @@ import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 
 const paramsSchema = z.object({ knowledgeId: z.string().uuid() });
 
-export async function DELETE(_: Request, context: { params: { knowledgeId: string } }) {
-  const { knowledgeId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function DELETE(_: Request, context: { params: Promise<{ knowledgeId: string }> }) {
+  const { knowledgeId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin delete knowledge");
   if (response) return response;

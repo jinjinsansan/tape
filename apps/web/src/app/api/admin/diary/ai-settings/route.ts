@@ -14,7 +14,7 @@ const patchSchema = z.object({
 
 export async function GET() {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const supabase = createSupabaseRouteClient<Database>(cookieStore);
 
     const { response } = await ensureAdmin(supabase, "Admin AI settings GET");
@@ -43,7 +43,7 @@ export async function GET() {
 
 export async function PATCH(request: Request) {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const supabase = createSupabaseRouteClient<Database>(cookieStore);
 
     const { response } = await ensureAdmin(supabase, "Admin AI settings PATCH");

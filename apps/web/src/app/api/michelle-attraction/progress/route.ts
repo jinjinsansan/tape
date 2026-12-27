@@ -30,7 +30,7 @@ export async function GET() {
     return NextResponse.json({ error: "Michelle Attraction AI is currently disabled" }, { status: 503 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient<Database>(cookieStore) as unknown as AttractionSupabase;
   let user;
   try {
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Michelle Attraction AI is currently disabled" }, { status: 503 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient<Database>(cookieStore) as unknown as AttractionSupabase;
   let user;
   try {

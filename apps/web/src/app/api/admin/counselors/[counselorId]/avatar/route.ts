@@ -11,10 +11,10 @@ const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
 
 const paramsSchema = z.object({ counselorId: z.string().uuid() });
 
-export async function POST(request: Request, context: { params: { counselorId: string } }) {
-  const { counselorId } = paramsSchema.parse(context.params);
+export async function POST(request: Request, context: { params: Promise<{ counselorId: string }> }) {
+  const { counselorId } = paramsSchema.parse((await context.params));
   
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin upload counselor avatar");
   if (response) return response;

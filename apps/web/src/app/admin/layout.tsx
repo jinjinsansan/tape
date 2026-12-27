@@ -6,7 +6,7 @@ import { getRouteUser } from "@/lib/supabase/auth-helpers";
 import { AdminSidebar } from "./admin-sidebar";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   
   let user;

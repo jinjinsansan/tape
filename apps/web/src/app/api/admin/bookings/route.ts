@@ -13,7 +13,7 @@ const parseStatus = (value: string | null): BookingStatus | undefined => {
 };
 
 export async function GET(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   try {

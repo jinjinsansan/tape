@@ -7,7 +7,7 @@ import { getRouteUser } from "@/lib/supabase/auth-helpers";
 import { SelfEsteemTestClient } from "../diary/self-esteem-test/self-esteem-test-client";
 
 export default async function SelfEsteemPage() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   let user: User | null = null;
 

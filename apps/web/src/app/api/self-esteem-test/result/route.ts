@@ -6,7 +6,7 @@ import { getRouteUser } from "@/lib/supabase/auth-helpers";
 import { getTodayResultSummary } from "@/server/services/self-esteem-test";
 
 export async function GET(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
   const user = await getRouteUser(supabase, "Self esteem result");
   if (!user) {

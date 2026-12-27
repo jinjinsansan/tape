@@ -1,9 +1,9 @@
-import { cookies } from "next/headers";
+import { cookies, type UnsafeUnwrappedCookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 
 import { getPublicSupabaseAnonKey, getPublicSupabaseUrl } from "@/lib/env";
 
-type CookieStore = ReturnType<typeof cookies>;
+type CookieStore = Awaited<ReturnType<typeof cookies>>;
 
 type WritableRequestCookies = CookieStore & {
   set?: (name: string, value: string, options?: Record<string, unknown>) => void;
@@ -48,7 +48,7 @@ const adaptRouteCookies = (cookieStore: CookieStore) => {
 };
 
 export const createSupabaseRouteClient = <Database = unknown>(
-  cookieStore: CookieStore = cookies(),
+  cookieStore: CookieStore = (cookies() as unknown as UnsafeUnwrappedCookies),
   requestHeaders?: Headers | HeadersInit
 ) => {
   const headers = (() => {

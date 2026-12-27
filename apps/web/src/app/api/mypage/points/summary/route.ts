@@ -11,7 +11,7 @@ import { listActiveRewards, listPointEvents, listRedemptions } from "@/server/se
 const REFERRAL_COOKIE = "tape_referral_code";
 
 export async function GET() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   try {

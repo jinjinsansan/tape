@@ -9,9 +9,9 @@ import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 const paramsSchema = z.object({ reportId: z.string().uuid() });
 const bodySchema = z.object({ note: z.string().max(500).optional() });
 
-export async function POST(request: Request, context: { params: { reportId: string } }) {
-  const { reportId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function POST(request: Request, context: { params: Promise<{ reportId: string }> }) {
+  const { reportId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response, user } = await ensureAdmin(supabase, "Admin resolve report");

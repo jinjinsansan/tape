@@ -6,7 +6,8 @@ import { getInstallmentCourseConfig } from "@/server/services/courses";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(_: Request, { params }: { params: { slug: string } }) {
+export async function GET(_: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   try {
     const { slug } = params;
     const supabase = getSupabaseAdminClient();

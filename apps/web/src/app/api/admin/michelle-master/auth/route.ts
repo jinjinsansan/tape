@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     // Set session cookie (30 minutes)
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const expires = new Date(Date.now() + 30 * 60 * 1000); // 30 minutes
     
     cookieStore.set("michelle-master-auth", "authenticated", {
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
 
 // Logout endpoint
 export async function DELETE() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   cookieStore.delete("michelle-master-auth");
   return NextResponse.json({ success: true });
 }

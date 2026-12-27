@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
 /**
  * Check if user has access to a course
  */
-export async function GET(_: Request, { params }: { params: { slug: string } }) {
+export async function GET(_: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   try {
     const { slug } = params;
     const supabase = getSupabaseAdminClient();

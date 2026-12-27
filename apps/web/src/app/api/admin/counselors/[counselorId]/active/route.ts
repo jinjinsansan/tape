@@ -9,15 +9,15 @@ import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 const paramsSchema = z.object({ counselorId: z.string().uuid() });
 const bodySchema = z.object({ isActive: z.boolean() });
 
-export async function PATCH(request: Request, context: { params: { counselorId: string } }) {
-  const { counselorId } = paramsSchema.parse(context.params);
+export async function PATCH(request: Request, context: { params: Promise<{ counselorId: string }> }) {
+  const { counselorId } = paramsSchema.parse((await context.params));
   const body = await request.json().catch(() => null);
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin counselor active");
   if (response) return response;

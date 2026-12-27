@@ -181,7 +181,7 @@ export async function POST(request: Request) {
 
     const { sessionId: incomingSessionId, message, category } = parsed.data;
     const prefersBufferedResponse = request.headers.get("x-buffered-response") === "1";
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const supabaseBase = createSupabaseRouteClient<Database>(cookieStore);
     const supabase = supabaseBase as unknown as AttractionSupabase;
 

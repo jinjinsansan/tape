@@ -26,9 +26,9 @@ const ensureChatAccess = async (chatId: string, counselorId: string) => {
   }
 };
 
-export async function GET(_: Request, context: { params: { chatId: string } }) {
-  const { chatId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function GET(_: Request, context: { params: Promise<{ chatId: string }> }) {
+  const { chatId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   let userId: string;
@@ -63,9 +63,9 @@ export async function GET(_: Request, context: { params: { chatId: string } }) {
   }
 }
 
-export async function POST(request: Request, context: { params: { chatId: string } }) {
-  const { chatId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function POST(request: Request, context: { params: Promise<{ chatId: string }> }) {
+  const { chatId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   let userId: string;

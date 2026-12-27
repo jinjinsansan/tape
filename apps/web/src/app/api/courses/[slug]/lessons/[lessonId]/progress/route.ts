@@ -26,9 +26,9 @@ const handleAuthError = (error: unknown) => {
   return null;
 };
 
-export async function POST(request: Request, context: { params: { slug: string; lessonId: string } }) {
-  const { slug, lessonId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function POST(request: Request, context: { params: Promise<{ slug: string; lessonId: string }> }) {
+  const { slug, lessonId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   let userId: string;

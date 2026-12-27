@@ -19,10 +19,10 @@ const bodySchema = z.object({
   comment: z.string().min(1)
 });
 
-export async function GET(request: Request, context: { params: { slug: string } }) {
-  const { slug } = paramsSchema.parse(context.params);
+export async function GET(request: Request, context: { params: Promise<{ slug: string }> }) {
+  const { slug } = paramsSchema.parse((await context.params));
   const searchParams = querySchema.parse(Object.fromEntries(new URL(request.url).searchParams));
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   let viewerId: string | null = null;
   try {
@@ -53,10 +53,10 @@ export async function GET(request: Request, context: { params: { slug: string } 
   }
 }
 
-export async function POST(request: Request, context: { params: { slug: string } }) {
-  const { slug } = paramsSchema.parse(context.params);
+export async function POST(request: Request, context: { params: Promise<{ slug: string }> }) {
+  const { slug } = paramsSchema.parse((await context.params));
   const body = bodySchema.parse(await request.json());
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   let viewerId: string | null = null;
   try {

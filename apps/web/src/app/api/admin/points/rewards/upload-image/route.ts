@@ -11,7 +11,7 @@ const ALLOWED_MIME_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const PUBLIC_PATH_PREFIX = "/storage/v1/object/public/reward-images/";
 
 export async function POST(request: NextRequest) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response, user } = await ensureAdmin(supabase, "Upload reward image");
   if (response) return response;

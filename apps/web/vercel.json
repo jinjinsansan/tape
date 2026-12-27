@@ -17,5 +17,8 @@
     "app/api/internal/cron/michelle-daily-diary/route.ts": {
       "includeFiles": "md/**"
     }
+  },
+  "git": {
+    "deploymentEnabled": false
   }
 }

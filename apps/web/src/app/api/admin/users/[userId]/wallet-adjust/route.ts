@@ -13,15 +13,15 @@ const bodySchema = z.object({
   reason: z.string().max(200).optional()
 });
 
-export async function POST(request: Request, context: { params: { userId: string } }) {
-  const { userId } = paramsSchema.parse(context.params);
+export async function POST(request: Request, context: { params: Promise<{ userId: string }> }) {
+  const { userId } = paramsSchema.parse((await context.params));
   const body = await request.json().catch(() => null);
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin wallet adjust");
   if (response) return response;

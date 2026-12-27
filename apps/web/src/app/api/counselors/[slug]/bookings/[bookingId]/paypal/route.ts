@@ -21,7 +21,7 @@ const captureSchema = z.object({ orderId: z.string().min(1).max(64) });
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://namisapo.app").replace(/\/$/, "");
 
-type RouteContext = { params: { slug: string; bookingId: string } };
+type RouteContext = { params: Promise<{ slug: string; bookingId: string }> };
 
 const loadPendingBooking = async (bookingId: string, userId: string) => {
   const supabase = getSupabaseAdminClient();
@@ -48,13 +48,13 @@ const loadPendingBooking = async (bookingId: string, userId: string) => {
 };
 
 const getUserId = async () => {
-  const supabase = createSupabaseRouteClient(cookies());
+  const supabase = createSupabaseRouteClient(await cookies());
   const user = await getRouteUser(supabase, "Counselor booking PayPal");
   return user?.id ?? null;
 };
 
 export async function POST(_: Request, context: RouteContext) {
-  const parsedParams = paramsSchema.safeParse(context.params);
+  const parsedParams = paramsSchema.safeParse((await context.params));
   if (!parsedParams.success) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
@@ -103,7 +103,7 @@ export async function POST(_: Request, context: RouteContext) {
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
-  const parsedParams = paramsSchema.safeParse(context.params);
+  const parsedParams = paramsSchema.safeParse((await context.params));
   const parsedBody = captureSchema.safeParse(await request.json().catch(() => null));
   if (!parsedParams.success || !parsedBody.success) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });

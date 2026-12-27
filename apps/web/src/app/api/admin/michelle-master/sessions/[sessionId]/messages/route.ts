@@ -2,10 +2,8 @@ import { NextResponse } from "next/server";
 import { verifyMasterAuth } from "@/lib/michelle-master-auth";
 import { getSupabaseAdminClient } from "@/server/supabase";
 
-export async function GET(
-  request: Request,
-  { params }: { params: { sessionId: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ sessionId: string }> }) {
+  const params = await props.params;
   // Verify master authentication
   if (!verifyMasterAuth()) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

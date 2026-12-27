@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 export default async function MindTreePage() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   
   let user: User | null = null;

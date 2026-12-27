@@ -48,9 +48,9 @@ const requireUser = async (
   }
 };
 
-export async function GET(_: Request, context: { params: { entryId: string } }) {
-  const { entryId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function GET(_: Request, context: { params: Promise<{ entryId: string }> }) {
+  const { entryId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   let viewerId: string | null = null;
@@ -77,13 +77,13 @@ export async function GET(_: Request, context: { params: { entryId: string } }) 
   }
 }
 
-export async function PATCH(request: Request, context: { params: { entryId: string } }) {
-  const { entryId } = paramsSchema.parse(context.params);
+export async function PATCH(request: Request, context: { params: Promise<{ entryId: string }> }) {
+  const { entryId } = paramsSchema.parse((await context.params));
   const authHeader = request.headers.get("authorization");
   const accessToken = authHeader?.toLowerCase().startsWith("bearer ")
     ? authHeader.slice(7)
     : null;
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
   const { response, user } = await requireUser(supabase, "Diary entry update", accessToken);
   if (response) {
@@ -158,14 +158,14 @@ export async function PATCH(request: Request, context: { params: { entryId: stri
   }
 }
 
-export async function DELETE(request: Request, context: { params: { entryId: string } }) {
-  const { entryId } = paramsSchema.parse(context.params);
+export async function DELETE(request: Request, context: { params: Promise<{ entryId: string }> }) {
+  const { entryId } = paramsSchema.parse((await context.params));
   const authHeader = request.headers.get("authorization");
   const accessToken = authHeader?.toLowerCase().startsWith("bearer ")
     ? authHeader.slice(7)
     : null;
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
 
   const { response, user } = await requireUser(supabase, "Diary entry delete", accessToken);

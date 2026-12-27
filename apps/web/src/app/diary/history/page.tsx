@@ -7,7 +7,7 @@ import { getRouteUser } from "@/lib/supabase/auth-helpers";
 import { DiaryHistoryClient } from "./diary-history-client";
 
 export default async function DiaryHistoryPage() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   let user: User | null = null;
 

@@ -18,7 +18,7 @@ const deleteSchema = z.object({
 });
 
 const getUser = async () => {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   try {
     const user = await getRouteUser(supabase, "My page notifications");

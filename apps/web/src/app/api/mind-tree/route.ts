@@ -13,7 +13,7 @@ const handleAuthError = (error: unknown) => {
 };
 
 export async function GET(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore, request.headers);
   const authHeader = request.headers.get("authorization");
   const accessToken = authHeader?.toLowerCase().startsWith("bearer ") ? authHeader.slice(7) : undefined;

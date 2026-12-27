@@ -9,7 +9,7 @@ import { MyBookingsClient } from "./my-bookings-client";
 import { NotificationsClient } from "./notifications-client";
 
 export default async function MyPage() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   let user;
 

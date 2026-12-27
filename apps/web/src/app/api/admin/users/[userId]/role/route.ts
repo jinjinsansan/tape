@@ -5,11 +5,9 @@ import { createSupabaseRouteClient } from "@/lib/supabase/route-client";
 import { getSupabaseAdminClient } from "@/server/supabase";
 import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: { userId: string } }
-) {
-  const cookieStore = cookies();
+export async function PATCH(request: NextRequest, props: { params: Promise<{ userId: string }> }) {
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response } = await ensureAdmin(supabase, "Update user role");

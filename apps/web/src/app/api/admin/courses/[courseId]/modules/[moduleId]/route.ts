@@ -7,9 +7,10 @@ import { getSupabaseAdminClient } from "@/server/supabase";
 
 export async function DELETE(
   _: Request,
-  { params }: { params: { courseId: string; moduleId: string } }
+  props: { params: Promise<{ courseId: string; moduleId: string }> }
 ) {
-  const cookieStore = cookies();
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   const { response } = await ensureAdmin(supabase, "Admin delete course module");
   if (response) return response;

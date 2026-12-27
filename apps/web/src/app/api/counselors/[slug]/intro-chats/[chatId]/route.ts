@@ -19,8 +19,8 @@ const handleAuthError = (error: unknown) => {
   return null;
 };
 
-export async function GET(_: Request, context: { params: { slug: string; chatId: string } }) {
-  const { chatId } = paramsSchema.parse(context.params);
+export async function GET(_: Request, context: { params: Promise<{ slug: string; chatId: string }> }) {
+  const { chatId } = paramsSchema.parse((await context.params));
   try {
     const messages = await getIntroMessages(chatId);
     return NextResponse.json({ messages });
@@ -30,9 +30,9 @@ export async function GET(_: Request, context: { params: { slug: string; chatId:
   }
 }
 
-export async function POST(request: Request, context: { params: { slug: string; chatId: string } }) {
-  const { chatId } = paramsSchema.parse(context.params);
-  const cookieStore = cookies();
+export async function POST(request: Request, context: { params: Promise<{ slug: string; chatId: string }> }) {
+  const { chatId } = paramsSchema.parse((await context.params));
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   let userId: string;

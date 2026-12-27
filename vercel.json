@@ -28,5 +28,8 @@
       "memory": 3008,
       "includeFiles": "apps/web/md/**"
     }
+  },
+  "git": {
+    "deploymentEnabled": false
   }
 }

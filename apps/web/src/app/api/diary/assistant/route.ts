@@ -69,7 +69,7 @@ const handleAuthError = (error: unknown) => {
 };
 
 const requireUser = async (
-  params: { cookieStore: ReturnType<typeof cookies>; headers?: Headers | HeadersInit },
+  params: { cookieStore: Awaited<ReturnType<typeof cookies>>; headers?: Headers | HeadersInit },
   context: string
 ) => {
   const supabase = createSupabaseRouteClient(params.cookieStore, params.headers);
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const { response, user } = await requireUser({ cookieStore, headers: request.headers }, "Diary assistant");
   if (response || !user) {
     return response;

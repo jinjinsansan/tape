@@ -5,11 +5,9 @@ import { createSupabaseRouteClient } from "@/lib/supabase/route-client";
 import { getSupabaseAdminClient } from "@/server/supabase";
 import { ensureAdmin } from "@/app/api/admin/_lib/ensure-admin";
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { entryId: string } }
-) {
-  const cookieStore = cookies();
+export async function GET(request: NextRequest, props: { params: Promise<{ entryId: string }> }) {
+  const params = await props.params;
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
 
   const { response } = await ensureAdmin(supabase, "Admin feed comments");

@@ -32,7 +32,7 @@ export const authenticateRequest = async (request: Request): Promise<User | null
 };
 
 export const getRouteUser = async () => {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const supabase = createSupabaseRouteClient(cookieStore);
   return getSupabaseRouteUser(supabase, "Server getRouteUser");
 };
